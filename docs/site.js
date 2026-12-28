@@ -61,11 +61,24 @@ if($('#audit-form'))$('#audit-form').onsubmit=e=>{
 if($('#calc')){const c=$('#calc'),on=()=>[...c.querySelectorAll(':checked')].map(x=>x.value),draw=()=>{$('#mods').innerHTML=(on().length?on():['No services selected yet']).map(x=>`<li>${x}</li>`).join('')};
   c.oninput=draw;draw();c.onsubmit=e=>{e.preventDefault();keep.set('hp-message',`I would like a subscription proposal.\nSelected services: ${on().join(', ')||'not decided yet'}.`);location.href='contact.html#subscription'}}
 
-/* consultation request: prepared here, sent by the visitor from their own mail app */
+/* consultation request: sent through Web3Forms; if that fails, the visitor can send the same text from their own mail app */
 if($('#lead')){const l=$('#lead'),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
   const choose=()=>{const o=[...l.interest.options].find(o=>o.value&&slug(o.value)==location.hash.slice(1));if(o)l.interest.value=o.value};choose();addEventListener('hashchange',choose);
   const m=keep.take('hp-message'),co=keep.take('hp-company');if(m)l.message.value=m;if(co)l.company.value=co;
-  l.onsubmit=e=>{e.preventDefault();const v=k=>l.elements[k].value.trim(),text=`Name: ${v('name')}\nEmail: ${v('email')}\n${v('company')?`Company: ${v('company')}\n`:''}${v('interest')?`Interested in: ${v('interest')}\n`:''}\n${v('message')}`;
-    $('#lead-text').value=text;$('#lead-mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('Consultation request'+(v('company')?' from '+v('company'):''))}&body=${encodeURIComponent(text)}`;l.parentElement.hidden=true;$('#lead-done').hidden=false;$('#lead-done h3').focus()};
+  const status=$('#lead-status'),send=l.querySelector('button'),v=k=>l.elements[k].value.trim(),
+    swap=id=>{l.parentElement.hidden=true;$(id).hidden=false;$(id+' h3').focus()};
+  const byMail=subject=>{const text=`Name: ${v('name')}\nEmail: ${v('email')}\n${v('company')?`Company: ${v('company')}\n`:''}${v('interest')?`Interested in: ${v('interest')}\n`:''}\n${v('message')}`;
+    $('#lead-text').value=text;$('#lead-mail').href=`mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;swap('#lead-done')};
+  const sent=()=>{$('#lead-to').textContent=v('email');swap('#lead-sent');l.reset()};
+  l.onsubmit=async e=>{e.preventDefault();if(send.disabled)return;
+    if(l.elements.website.value)return sent();
+    const subject='Consultation request'+(v('company')?' from '+v('company'):'');
+    send.disabled=true;status.textContent='Sending your request…';
+    try{if(!l.dataset.key)throw 0;
+      const body={access_key:l.dataset.key,subject,from_name:'harashyn.com',name:v('name'),email:v('email'),company:v('company')||'-',interest:v('interest')||'-',message:v('message')};
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)}),d=await r.json();
+      if(!r.ok||!d.success)throw 0;sent()}
+    catch{byMail(subject)}
+    finally{send.disabled=false;status.textContent=''}};
   $('#lead-copy').onclick=()=>copy($('#lead-text').value,$('#lead-note'));$('#lead-edit').onclick=()=>{$('#lead-done').hidden=true;l.parentElement.hidden=false;l.elements.name.focus()}}
 }

@@ -3,7 +3,7 @@ import json,re,html,pathlib
 from content import *
 SRC=pathlib.Path(__file__).parent;OUT=SRC.parent/'docs';ICONS=json.loads((SRC/'icons.json').read_text());LOGO=(SRC/'logo.svg').read_text()
 # Web3Forms access key: public by design, it can only send mail to our own inbox. Empty: the form falls back to the visitor's email app.
-FORM_KEY=''
+FORM_KEY='09270cad-249e-4e16-a129-819d98f9afee'
 CAL='https://cal.com/harashyn/1-1-consulting';FOLIO='https://sergio.harashyn.com/'
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower())
 ic=lambda n,e='':f'<svg class="ic" aria-hidden="true"{e}><use href="#i-{n}"/></svg>'

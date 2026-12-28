@@ -1,0 +1,71 @@
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const keep={set(k,v){try{sessionStorage.setItem(k,v)}catch{}},take(k){try{const v=sessionStorage.getItem(k);sessionStorage.removeItem(k);return v}catch{return null}}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const MAIL='sergio@harashyn.com';
+
+/* mobile menu, footer groups */
+const nav=o=>{$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o);$('#menu').textContent=o?'Close':'Menu'};
+$('#menu').onclick=()=>nav(!$('#nav').classList.contains('open'));$('#nav').onclick=()=>nav(false);
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#nav').classList.contains('open')){nav(false);$('#menu').focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('.bar'))nav(false)});
+const small=matchMedia('(max-width:900px)'),fold=()=>$$('.fg details').forEach(d=>d.open=!small.matches);fold();small.addEventListener('change',fold);
+
+/* hero concept: the workflow lights up step by step, then the platform */
+if($('.stage')){
+  const scenes=$$('.scene'),frames=[[0,1],[0,2],[0,3],[0,4],[0,4],[1,1],[1,2],[1,3]];let f=calm?4:0,timer=null;
+  const draw=()=>{const [s,n]=frames[f];scenes.forEach((x,i)=>{x.classList.toggle('on',i==s);[...x.querySelectorAll('li')].forEach((l,j)=>l.classList.toggle('lit',i==s&&(s?j==n-1:j<n)))})};
+  const button=()=>{$('#play').innerHTML=`<svg class="ic"><use href="#i-${timer?'pause':'play'}"/></svg>`;$('#play').setAttribute('aria-label',timer?'Pause preview':'Play preview')};
+  const run=on=>{clearInterval(timer);timer=on?setInterval(()=>{f=(f+1)%frames.length;draw()},1400):null;button()};
+  $('#play').onclick=()=>run(!timer);draw();run(!calm);
+}
+
+/* factory demo: three steps run, the last one waits for a person */
+if($('#run-flow')){
+  const steps=$$('.board li'),state=$('.state'),note=$('#flow-note'),ask=$('.ask'),go=$('#run-flow'),names={running:'Running',done:'Done',waiting:'Review',skipped:'Skipped'};let t;
+  const set=(i,s)=>{steps[i].dataset.s=s;steps[i].querySelector('em').textContent=names[s]||''};
+  const end=(s,text,label)=>{set(3,s);state.textContent=label;note.textContent=text;go.disabled=false;go.textContent='Run again'};
+  go.onclick=()=>{clearTimeout(t);steps.forEach((_,i)=>set(i,''));ask.hidden=true;go.disabled=true;state.textContent='Running';note.textContent='Processing a simulated incoming lead.';
+    const next=i=>{set(i,'running');t=setTimeout(()=>{set(i,'done');if(i<2)return next(i+1);set(3,'waiting');state.textContent='Awaiting approval';ask.hidden=false;note.textContent='Human approval is required before the booking step.'},700)};next(0)};
+  $('#yes').onclick=()=>{ask.hidden=true;set(3,'running');state.textContent='Running';t=setTimeout(()=>end('done','Demo complete. A meeting proposal was prepared. No real meeting was booked.','Completed'),700)};
+  $('#no').onclick=()=>{ask.hidden=true;end('skipped','Demo stopped at human review. No booking action was performed.','Declined')};
+}
+
+/* work filter */
+$$('.chips button').forEach(b=>b.onclick=()=>{$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x==b));$$('.work .card').forEach(c=>c.hidden=b.dataset.f!='All'&&c.dataset.cat!=b.dataset.f)});
+
+/* recommendations */
+if($('#rail')){const r=$('#rail'),go=d=>r.scrollBy({left:d*r.firstElementChild.offsetWidth,behavior:calm?'auto':'smooth'});$('#rp').onclick=()=>go(-1);$('#rn').onclick=()=>go(1);r.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}}}
+
+const copy=async(text,out)=>{try{await navigator.clipboard.writeText(text);out.textContent='Copied.'}catch{out.textContent='Copying is blocked in this browser. Select the text and copy it by hand.'}};
+
+/* partnership audit: local rules, nothing leaves the page */
+const options=[
+{title:'White-label AI and product delivery',types:['Agency or consultancy','Professional services'],goals:['revenue','clients'],assets:['clients','expertise','distribution'],k:/agency|consult|design|marketing|client|service/i,reason:'Combine your customer relationships and domain knowledge with H&P product design, AI implementation and workflow delivery.',model:'Project delivery fee or white-label service package; agreed margin and responsibilities.',pilot:'Choose one customer need and define a joint proposal with a clear scope and delivery owner.'},
+{title:'Co-develop a vertical AI product',types:['Software or SaaS','Startup or founder','Enterprise or operations'],goals:['product','revenue'],assets:['expertise','tech','capital'],k:/software|saas|platform|product|industry|app|data/i,reason:'Combine your domain insight or technology with H&P product strategy, AI workflows and experience design.',model:'Joint development fee, licensing, subscription or negotiated revenue share.',pilot:'Validate one narrow use case with target users and agree IP, commercial terms and success criteria before building.'},
+{title:'Referral and co-selling partnership',types:['Agency or consultancy','Professional services','E-commerce or retail'],goals:['clients','revenue'],assets:['clients','distribution'],k:/sales|lead|customer|distribution|partner|network/i,reason:'Use complementary offerings to introduce qualified prospects and pursue opportunities together.',model:'Written referral fee, reseller margin or project-specific co-selling agreement.',pilot:'Identify a shared ideal customer profile and test one qualified introduction with mutual permission.'},
+{title:'AI operations and automation pilot',types:['Enterprise or operations','E-commerce or retail','Professional services'],goals:['automation','explore'],assets:['expertise','capital','tech'],k:/process|workflow|operation|logistic|automat|manual|support/i,reason:'Pair your operational expertise with H&P workflow discovery, integration and human-supervised agent solutions.',model:'Paid workflow discovery and pilot, followed by implementation or ongoing managed services.',pilot:'Map one repetitive workflow, establish a baseline and test a limited automation with review controls.'},
+{title:'Content and growth automation package',types:['E-commerce or retail','Agency or consultancy','Startup or founder'],goals:['clients','revenue','automation'],assets:['distribution','clients','expertise'],k:/content|social|ecommerce|retail|creative|brand|market|growth/i,reason:'Combine your audience and market knowledge with H&P design and review-ready AI content workflows.',model:'Co-branded monthly service package, with defined scope, cost and revenue allocation.',pilot:'Create a controlled test campaign for one segment and measure qualified engagement, effort and conversion.'},
+{title:'Joint discovery and strategy engagement',types:['Other','Startup or founder'],goals:['explore','product'],assets:['expertise','capital'],k:/strateg|idea|launch|discov|opportunit/i,reason:'Explore a specific business challenge using your market insight and H&P product and AI strategy.',model:'A fixed-scope paid discovery or workshop; agree separately on follow-on delivery.',pilot:'Run a structured discovery session, compare three use cases and choose a feasible next experiment.'}];
+if($('#audit-form'))$('#audit-form').onsubmit=e=>{
+  e.preventDefault();const form=e.target,d=new FormData(form),get=k=>(d.get(k)||'').trim(),company=get('company'),type=get('type'),goal=get('goal'),text=get('offering')+' '+get('context'),assets=d.getAll('assets'),goalText=form.goal.selectedOptions[0].textContent;
+  const top=options.map(o=>{const why=[];let score=0;if(o.types.includes(type)){score+=3;why.push('business type')}if(o.goals.includes(goal)){score+=5;why.push('partnership goal')}const n=o.assets.filter(a=>assets.includes(a)).length;if(n){score+=n*2;why.push('available resources')}if(o.k.test(text)){score+=2;why.push('description')}return{...o,score,why}}).sort((a,b)=>b.score-a.score).slice(0,3);
+  const report=[`Partnership audit for ${company}`,`Business type: ${type}`,`Goal: ${goalText}`,`Company offering: ${get('offering')}`,...(get('website')?[`Website: ${get('website')}`]:[]),...(get('context')?[`Context: ${get('context')}`]:[]),'',...top.map((o,i)=>`${i+1}. ${o.title}\n${o.reason}\nRevenue model: ${o.model}\nPilot: ${o.pilot}\n`),'Preliminary rules-based suggestions. Validate commercial fit, costs, legal terms, IP, privacy and capacity together.'].join('\n');
+  const out=$('#audit-result');out.innerHTML=`<h3 tabindex="-1">Partnership opportunities for ${esc(company)}</h3><p>${esc(type)} · ${esc(goalText)}</p><p class="small" style="margin-bottom:20px">Three suggested directions based on your answers, ranked by relevance. These are not verified deals or revenue forecasts.</p>`+top.map((o,i)=>`<article class="match"><span class="tag">${i?'Alternative '+i:'Top match'}</span><h4>${o.title}</h4><p>${o.reason}</p><p class="small">Matched on ${o.why.join(', ')||'general collaboration potential'}.</p><dl><dt>Revenue model</dt><dd>${o.model}</dd><dt>First joint pilot</dt><dd>${o.pilot}</dd></dl></article>`).join('')+`<div class="nx"><h4>Next steps</h4><ol><li>Confirm shared customer needs and value proposition.</li><li>Agree ownership, costs, commercial terms and pilot metrics.</li><li>Prepare a joint pilot proposal and review it together.</li></ol><div class="row"><a class="btn dark" id="a-go" href="contact.html#partnership-audit">Discuss partnership</a><button class="btn" id="a-copy">Copy report</button><button class="btn" id="a-edit">Edit answers</button></div><p class="small" id="a-note" role="status"></p></div>`;
+  $('#audit-input').hidden=true;out.hidden=false;const see=n=>{$('#audit').scrollIntoView();n.focus({preventScroll:true})};see(out.querySelector('h3'));
+  $('#a-copy').onclick=()=>copy(report,$('#a-note'));$('#a-go').onclick=()=>{keep.set('hp-company',company);keep.set('hp-message',report)};
+  $('#a-edit').onclick=()=>{out.hidden=true;$('#audit-input').hidden=false;see(form.company)};
+};
+
+/* subscription request: chosen services go to the contact form */
+if($('#calc')){const c=$('#calc'),on=()=>[...c.querySelectorAll(':checked')].map(x=>x.value),draw=()=>{$('#mods').innerHTML=(on().length?on():['No services selected yet']).map(x=>`<li>${x}</li>`).join('')};
+  c.oninput=draw;draw();c.onsubmit=e=>{e.preventDefault();keep.set('hp-message',`I would like a subscription proposal.\nSelected services: ${on().join(', ')||'not decided yet'}.`);location.href='contact.html#subscription'}}
+
+/* consultation request: prepared here, sent by the visitor from their own mail app */
+if($('#lead')){const l=$('#lead'),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  const choose=()=>{const o=[...l.interest.options].find(o=>o.value&&slug(o.value)==location.hash.slice(1));if(o)l.interest.value=o.value};choose();addEventListener('hashchange',choose);
+  const m=keep.take('hp-message'),co=keep.take('hp-company');if(m)l.message.value=m;if(co)l.company.value=co;
+  l.onsubmit=e=>{e.preventDefault();const v=k=>l.elements[k].value.trim(),text=`Name: ${v('name')}\nEmail: ${v('email')}\n${v('company')?`Company: ${v('company')}\n`:''}${v('interest')?`Interested in: ${v('interest')}\n`:''}\n${v('message')}`;
+    $('#lead-text').value=text;$('#lead-mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('Consultation request'+(v('company')?' from '+v('company'):''))}&body=${encodeURIComponent(text)}`;l.parentElement.hidden=true;$('#lead-done').hidden=false;$('#lead-done h3').focus()};
+  $('#lead-copy').onclick=()=>copy($('#lead-text').value,$('#lead-note'));$('#lead-edit').onclick=()=>{$('#lead-done').hidden=true;l.parentElement.hidden=false;l.elements.name.focus()}}
+}

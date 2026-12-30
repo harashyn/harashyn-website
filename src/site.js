@@ -84,4 +84,26 @@ if($('#lead')){const l=$('#lead'),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,
     catch{byMail(subject)}
     finally{send.disabled=false;status.textContent=''}};
   $('#lead-copy').onclick=()=>copy($('#lead-text').value,$('#lead-note'));$('#lead-edit').onclick=()=>{$('#lead-done').hidden=true;l.parentElement.hidden=false;l.elements.name.focus()}}
+
+/* Google Analytics: visitors in Europe are asked first, others can turn it off on the Legal page; only the live domain is counted */
+const GA=document.body.dataset.ga;
+if(GA){
+  const KEY='hp-analytics',gpc=navigator.globalPrivacyControl,store={get(){try{return localStorage.getItem(KEY)}catch{return null}},set(v){try{localStorage.setItem(KEY,v)}catch{}}};
+  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'',ask=!zone||/^(Europe\/|Arctic\/|UTC|Etc\/|GMT|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Indian\/(Reunion|Mayotte)|America\/(Cayenne|Guadeloupe|Martinique))/.test(zone);
+  const live=/(^|\.)harashyn\.com$/.test(location.hostname);let on=false;
+  const start=()=>{window['ga-disable-'+GA]=false;if(on||!live)return;on=true;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(t)};
+  const stop=()=>{window['ga-disable-'+GA]=true;document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^_ga(_|$)/.test(n)).forEach(n=>['','; domain=.harashyn.com'].forEach(d=>document.cookie=n+'=; path=/; max-age=0'+d))};
+  const allowed=()=>{const c=store.get();return c?c=='yes':!ask&&!gpc};
+  const note=()=>{const n=$('#ga-note');if(n)n.textContent=allowed()?'Analytics is on in this browser.':'Analytics is off in this browser.'};
+  const choose=v=>{store.set(v);v=='yes'?start():stop();const b=$('.ask-ga');if(b)b.remove();note()};
+  $$('[data-ga-set]').forEach(b=>b.onclick=()=>choose(b.dataset.gaSet));note();
+  if(allowed())start();
+  else if(!store.get()&&!gpc){
+    document.body.insertAdjacentHTML('beforeend','<section class="ask-ga" aria-label="Analytics cookies"><p>May we use Google Analytics cookies to see how this website is used? <a href="legal.html#cookies">Cookie Notice</a></p><div><button class="btn" data-v="yes">Allow</button><button class="btn" data-v="no">Decline</button></div></section>');
+    $$('.ask-ga button').forEach(b=>b.onclick=()=>choose(b.dataset.v))}
+}
 }

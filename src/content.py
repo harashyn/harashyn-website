@@ -56,3 +56,20 @@ LEGAL=[
 ('ip','Intellectual Property &amp; Third-Party Marks','''<p>The website contains H&amp;P brand concepts, original interfaces and illustrative content. Third-party names and trademarks remain the property of their respective owners. Their appearance does not imply endorsement, current contractual affiliation or a partnership.</p><p>Selected client names reflect the founder’s portfolio. Use of client materials, deliverables, code, licenses, and rights in joint products must be defined in separate agreements.</p>'''),
 ('accessibility','Accessibility','''<p>Our goal is to make the website usable by people with different abilities and devices. It includes responsive layouts, labeled forms, keyboard-focus indicators, headings, reduced-motion support and controls for silent video.</p><p>The website has not had a full accessibility audit, so some parts may not work well with every assistive technology. If something is hard to use, write to <a href="mailto:sergio@harashyn.com">sergio@harashyn.com</a> and we will help you and work on a fix.</p>'''),
 ('legal-contact','Legal &amp; Privacy Contact','''<p>Harashyn &amp; Partners is operated by Globalsoftinvest Inc., a New York corporation.</p><p>For questions about this website, your information or these terms, write to <a href="mailto:sergio@harashyn.com">sergio@harashyn.com</a>.</p>''')]
+
+def LEGAL_GA(i,x):
+    """The privacy and cookie texts once Google Analytics is on."""
+    def r(a,b):
+        nonlocal x
+        assert x.count(a)==1,a
+        x=x.replace(a,b)
+    if i=='privacy':
+        r('<p>Please do not send passwords','<p><b>Website statistics.</b> We use Google Analytics to see how the website is used: pages viewed, clicks, the site you came from, device and browser type, and an approximate location derived from your IP address. We do not send Google your name, email or anything you type into our forms.</p><p>Please do not send passwords')
+        r('keep a record of our correspondence and protect','keep a record of our correspondence, improve the website and protect')
+        r('and keeping the website secure.</p>','and keeping the website secure. For website statistics we rely on your consent where the law requires it.</p>')
+        r('<li><b>GitHub Pages</b>','<li><b>Google Analytics</b> provides website statistics. Its advertising features are turned off here. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this information</a>.</li><li><b>GitHub Pages</b>')
+        r('You can ask us to delete it earlier.</p>','You can ask us to delete it earlier.</p><p>Google Analytics keeps data about individual visits for up to 14 months. You can turn it off at any time in the <a href="#cookies">Cookie Notice</a>.</p>')
+    if i=='cookies':
+        r('<p>This website sets no advertising or analytics cookies and does not track you across other websites.</p>','<p>This website uses Google Analytics to count visits and see which pages are useful. It sets the cookies <b>_ga</b> and <b>_ga_</b> followed by an ID, which tell one browser from another and last up to two years. We set no advertising cookies.</p><p>If you visit from Europe, these cookies are set only after you allow them. Elsewhere they are on until you turn them off. We also keep them off when your browser sends a Global Privacy Control signal, unless you allow them here.</p><div class="row" id="ga-choice"><button class="btn" data-ga-set="yes">Allow analytics</button><button class="btn" data-ga-set="no">Turn off analytics</button></div><p class="small" id="ga-note" role="status"></p><p>Your choice is saved in this browser.</p>')
+        r(' If we add analytics or advertising tools, we will',' If we add advertising tools, we will')
+    return x

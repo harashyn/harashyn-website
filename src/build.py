@@ -4,6 +4,10 @@ from content import *
 SRC=pathlib.Path(__file__).parent;OUT=SRC.parent/'docs';ICONS=json.loads((SRC/'icons.json').read_text());LOGO=(SRC/'logo.svg').read_text()
 # Web3Forms access key: public by design, it can only send mail to our own inbox. Empty: the form falls back to the visitor's email app.
 FORM_KEY='09270cad-249e-4e16-a129-819d98f9afee'
+# Google Analytics 4 measurement ID (G-...). Empty: no analytics code, no banner, and the Legal page says so.
+GA_ID='G-XNMVPNQNVC'
+GA_ATTR=f' data-ga="{GA_ID}"' if GA_ID else ''
+if GA_ID:LEGAL=[(i,t,LEGAL_GA(i,x)) for i,t,x in LEGAL]
 CAL='https://cal.com/harashyn/1-1-consulting';FOLIO='https://sergio.harashyn.com/'
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower())
 ic=lambda n,e='':f'<svg class="ic" aria-hidden="true"{e}><use href="#i-{n}"/></svg>'
@@ -116,7 +120,7 @@ def page(f,title,desc,body,active=''):
     PAGES[f]=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}">
 <link rel="canonical" href="https://harashyn.com/{'' if f=='index.html' else f}"><meta property="og:type" content="website"><meta property="og:url" content="https://harashyn.com/{'' if f=='index.html' else f}"><meta property="og:image" content="https://harashyn.com/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="system.css?v={VER}"><link rel="stylesheet" href="site.css?v={VER}"></head><body id="top">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="system.css?v={VER}"><link rel="stylesheet" href="site.css?v={VER}"></head><body id="top"{GA_ATTR}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{sy}</svg>
 {b}'''
 T=lambda s:f'{s} | Harashyn &amp; Partners'
@@ -210,7 +214,7 @@ b+=sec(hl('Not sure where to start?')+grid(2,[card('Explore services','See the t
 page('contact.html',T('Contact'),'Book a consultation with Harashyn &amp; Partners.',b)
 
 # Legal, site map
-b=hero([('Legal &amp; Trust','')],'Legal &amp; Trust','Policies and disclosures for this website. Updated December 28, 2026.',[])
+b=hero([('Legal &amp; Trust','')],'Legal &amp; Trust','Policies and disclosures for this website. Updated '+('December 30' if GA_ID else 'December 28')+', 2026.',[])
 b+=sec('<div class="lg"><nav aria-label="Legal">'+''.join(f'<a href="#{i}">{t}</a>' for i,t,_ in LEGAL)+'</nav><div>'+''.join(f'<section id="{i}"><h2>{t}</h2>{x}</section>' for i,t,x in LEGAL)+'</div></div>').replace('<section>','<section style="padding-top:0">',1)
 page('legal.html',T('Legal &amp; Trust'),'Privacy, terms, cookies, AI disclaimer, intellectual property and accessibility.',b)
 sm=[('Core pages',[('Home','index.html'),('Opportunity','opportunity.html'),('AI Partner','ai-partner.html'),('Product Design','product-design.html'),('Company','company.html'),('Pricing','pricing.html'),('Partnership Audit','partnership-audit.html'),('Contact','contact.html')]),('AI Platform',[('Platform overview','platform.html'),('Factories','platform.html#factories')]+[(c['n'],c['u']) for c in CAPS]),('Solutions',[('Solutions overview','solutions.html')]+[(s['n'],s['u']) for s in SOLUTIONS]),('Selected work',[('Case study catalog','work.html')]+[(c['n'],c['u']) for c in CASES]),('Legal &amp; trust',[(t,'legal.html#'+i) for i,t,_ in LEGAL])]

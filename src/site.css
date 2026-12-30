@@ -124,6 +124,5 @@ h3{text-wrap:balance}
 
 /* captions and text: no single word on the last line (build.py also ties the last two words) */
 p,li,figcaption,dd,blockquote{text-wrap:pretty}
-.nw{white-space:nowrap}.under p{text-wrap:wrap}.mb,.phone{display:none}@media(max-width:760px){.mb{display:inline}.nwm{white-space:nowrap}.wide{display:none}.phone{display:block}}
-.phone .reel video{aspect-ratio:864/1170}
+.nw{white-space:nowrap}.under p{text-wrap:wrap}.mb,.clip{display:none}@media(max-width:760px){.mb{display:inline}.nwm{white-space:nowrap}.stage,.cap .wide{display:none}.clip{display:block;width:100%;aspect-ratio:864/1170;border-radius:16px;background:var(--night);object-fit:cover}}
 .pills .fold-nav{display:none}@media(max-width:1120px){.pills .wide-nav{display:none}.pills .fold-nav{display:flex}}

@@ -11,13 +11,16 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#nav').classList.contains(
 document.addEventListener('click',e=>{if(!e.target.closest('.bar'))nav(false)});
 const small=matchMedia('(max-width:900px)'),fold=()=>$$('.fg details').forEach(d=>d.open=!small.matches);fold();small.addEventListener('change',fold);
 
-/* hero concept: the workflow lights up step by step, then the platform */
+/* hero concept: the workflow lights up step by step, then the platform; a video on phones */
 if($('.stage')){
   const scenes=$$('.scene'),frames=[[0,1],[0,2],[0,3],[0,4],[0,4],[1,1],[1,2],[1,3]];let f=calm?4:0,timer=null;
   const draw=()=>{const [s,n]=frames[f];scenes.forEach((x,i)=>{x.classList.toggle('on',i==s);[...x.querySelectorAll('li')].forEach((l,j)=>l.classList.toggle('lit',i==s&&(s?j==n-1:j<n)))})};
-  const button=()=>{$('#play').innerHTML=`<svg class="ic"><use href="#i-${timer?'pause':'play'}"/></svg>`;$('#play').setAttribute('aria-label',timer?'Pause preview':'Play preview')};
-  const run=on=>{clearInterval(timer);timer=on?setInterval(()=>{f=(f+1)%frames.length;draw()},1400):null;button()};
-  $('#play').onclick=()=>run(!timer);draw();run(!calm);
+  const clip=$('#clip'),phone=matchMedia('(max-width:760px)');
+  const button=()=>{const on=phone.matches?!clip.paused:timer;$('#play').innerHTML=`<svg class="ic"><use href="#i-${on?'pause':'play'}"/></svg>`;$('#play').setAttribute('aria-label',on?'Pause preview':'Play preview')};
+  /* phones show the video, wider screens the drawn scenes; only the visible one runs */
+  const run=on=>{clearInterval(timer);timer=on&&!phone.matches?setInterval(()=>{f=(f+1)%frames.length;draw()},1400):null;if(on&&phone.matches){clip.muted=true;clip.play().catch(button)}else clip.pause();button()};
+  clip.onplay=clip.onpause=button;phone.addEventListener('change',()=>run(!calm));
+  $('#play').onclick=()=>run(phone.matches?clip.paused:!timer);draw();run(!calm);
 }
 
 /* factory demo: three steps run, the last one waits for a person */

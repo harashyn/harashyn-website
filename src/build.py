@@ -11,7 +11,7 @@ GA_ID='G-XNMVPNQNVC'
 PH_KEY='phc_oSSDxFKLCd6nDRxeMX8JXZ7fc5BV2UsvRdrByvUU3jjD';PH_HOST='us'
 SENTRY_DSN=''
 # Cookiebot Domain Group ID (public by design). Set: Cookiebot asks for consent and our own banner is not shown. Empty: our own banner works.
-CB_ID=''
+CB_ID='ceaba747-72bb-429e-b0ce-f827a2e25339'
 CB_TAG=f'<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{CB_ID}" data-blockingmode="none" data-consentmode="disabled" async></script>' if CB_ID else ''
 GA_ATTR=(f' data-ga="{GA_ID}"' if GA_ID else '')+(f' data-ph="{PH_KEY}" data-ph-host="{PH_HOST}"' if PH_KEY else '')+(' data-cookiebot' if CB_ID else '')+(f' data-sentry="{SENTRY_DSN}"' if SENTRY_DSN else '')
 if GA_ID:LEGAL=[(i,t,LEGAL_GA(i,x)) for i,t,x in LEGAL]

@@ -91,3 +91,17 @@ def LEGAL_TOOLS(i,x,posthog,sentry):
     if i=='cookies' and posthog:
         r('This website uses Google Analytics to count visits and see which pages are useful. It sets the cookies <b>_ga</b> and <b>_ga_</b> followed by an ID, which tell one browser from another and last up to two years.','This website uses Google Analytics and PostHog to count visits and see which pages are useful. Google Analytics sets the cookies <b>_ga</b> and <b>_ga_</b> followed by an ID, which last up to two years. PostHog sets a cookie and a browser storage entry that start with <b>ph_</b>, and the cookie lasts up to one year. They tell one browser from another.')
     return x
+
+def LEGAL_COOKIEBOT(i,x,cbid):
+    """The privacy and cookie texts once Cookiebot asks for consent instead of our own banner. Runs last."""
+    def r(a,b):
+        nonlocal x
+        assert x.count(a)==1,a
+        x=x.replace(a,b)
+    if i=='privacy':
+        r('For website statistics we rely on your consent where the law requires it.','For website statistics we rely on your consent.')
+        r('<li><b>GitHub Pages</b>','<li><b>Cookiebot by Usercentrics</b> asks for your cookie choice and keeps a record of it: the choice, the date, the page address, the browser type, a random ID and a shortened IP address. <a href="https://www.cookiebot.com/en/privacy-policy/">Cookiebot privacy policy</a>.</li><li><b>GitHub Pages</b>')
+    if i=='cookies':
+        a=x.index('<p>If you visit from Europe');b='<p>Your choice is saved in this browser.</p>';e=x.index(b)+len(b)
+        x=x[:a]+'<p>The statistics cookies are set only after you allow them in the Cookiebot window. Cookiebot saves your choice in the cookie <b>CookieConsent</b> for up to one year. You can change your choice or withdraw your consent at any time.</p><div class="row" id="ga-choice"><button class="btn" data-cookie-settings>Change cookie settings</button></div><p class="small" id="ga-note" role="status"></p><div class="cookie-list"><script id="CookieDeclaration" src="https://consent.cookiebot.com/'+cbid+'/cd.js" async></script></div>'+x[e:]
+    return x

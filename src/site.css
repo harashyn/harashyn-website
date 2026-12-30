@@ -128,7 +128,7 @@ p,li,figcaption,dd,blockquote{text-wrap:pretty}
 .pills .fold-nav{display:none}@media(max-width:1120px){.pills .wide-nav{display:none}.pills .fold-nav{display:flex}}
 
 /* analytics question for visitors in Europe */
-.ask-ga{position:fixed;z-index:60;left:16px;right:16px;bottom:16px;max-width:460px;background:var(--g050);border:1px solid var(--g250);border-radius:16px;padding:20px;box-shadow:0 12px 40px #14141322;display:grid;gap:14px;font-size:15px}.ask-ga div{display:flex;gap:8px}.ask-ga .btn{flex:1}
+.ask-ga{position:fixed;z-index:60;left:16px;right:16px;bottom:16px;max-width:460px;background:var(--g050);border:1px solid var(--g250);border-radius:16px;padding:20px;box-shadow:0 12px 40px #14141322;display:grid;gap:14px;font-size:15px}.ask-ga div{display:flex;gap:8px}.ask-ga .btn{flex:1}.cookie-list{overflow-x:auto;overflow-wrap:anywhere}
 #ga-choice{margin:16px 0 8px}#ga-note{margin-bottom:12px}
 .arr,.arr button{flex:none}
 /* the logo inverted on the dark footer */

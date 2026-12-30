@@ -100,11 +100,16 @@ if(GA||PH){
     gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false});
     add('https://www.googletagmanager.com/gtag/js?id='+GA)};
   const stop=()=>{window['ga-disable-'+GA]=true;if(window.posthog&&posthog.opt_out_capturing)posthog.opt_out_capturing();try{Object.keys(localStorage).filter(k=>k.startsWith('ph_')).forEach(k=>localStorage.removeItem(k))}catch{}document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^(_ga(_|$)|ph_)/.test(n)).forEach(n=>['','; domain=.harashyn.com'].forEach(d=>document.cookie=n+'=; path=/; max-age=0'+d))};
-  const allowed=()=>{const c=store.get();return c?c=='yes':!ask&&!gpc};
+  const bot='cookiebot' in document.body.dataset;
+  const allowed=()=>{if(bot)return !!(window.Cookiebot&&Cookiebot.consent&&Cookiebot.consent.statistics);const c=store.get();return c?c=='yes':!ask&&!gpc};
   const note=()=>{const n=$('#ga-note');if(n)n.textContent=allowed()?'Analytics is on in this browser.':'Analytics is off in this browser.'};
   const choose=v=>{store.set(v);v=='yes'?start():stop();const b=$('.ask-ga');if(b)b.remove();note()};
   $$('[data-ga-set]').forEach(b=>b.onclick=()=>choose(b.dataset.gaSet));note();
-  if(allowed())start();
+  if(bot){ /* Cookiebot asks and remembers; nothing is counted until it reports consent to statistics */
+    const sync=()=>{allowed()?start():stop();note()};
+    ['ConsentReady','Accept','Decline'].forEach(e=>addEventListener('CookiebotOn'+e,sync));if(window.Cookiebot&&(Cookiebot.consented||Cookiebot.declined))sync();
+    $$('[data-cookie-settings]').forEach(b=>b.onclick=()=>{if(window.Cookiebot&&Cookiebot.renew)Cookiebot.renew();else $('#ga-note').textContent='The cookie window did not load. A content blocker may have stopped it. Analytics is off.'})}
+  else if(allowed())start();
   else if(!store.get()&&!gpc){
     document.body.insertAdjacentHTML('beforeend','<section class="ask-ga" aria-label="Analytics cookies"><p>May we use analytics cookies to see how this website is used? <a href="legal.html#cookies">Cookie Notice</a></p><div><button class="btn" data-v="yes">Allow</button><button class="btn" data-v="no">Decline</button></div></section>');
     $$('.ask-ga button').forEach(b=>b.onclick=()=>choose(b.dataset.v))}

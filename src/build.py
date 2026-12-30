@@ -10,9 +10,13 @@ GA_ID='G-XNMVPNQNVC'
 # PostHog project key (phc_...) and region ('us' or 'eu'); Sentry DSN (https://...ingest...). Both are public by design. Empty: not loaded and not in the Legal text.
 PH_KEY='phc_oSSDxFKLCd6nDRxeMX8JXZ7fc5BV2UsvRdrByvUU3jjD';PH_HOST='us'
 SENTRY_DSN=''
-GA_ATTR=(f' data-ga="{GA_ID}"' if GA_ID else '')+(f' data-ph="{PH_KEY}" data-ph-host="{PH_HOST}"' if PH_KEY else '')+(f' data-sentry="{SENTRY_DSN}"' if SENTRY_DSN else '')
+# Cookiebot Domain Group ID (public by design). Set: Cookiebot asks for consent and our own banner is not shown. Empty: our own banner works.
+CB_ID=''
+CB_TAG=f'<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{CB_ID}" data-blockingmode="none" data-consentmode="disabled" async></script>' if CB_ID else ''
+GA_ATTR=(f' data-ga="{GA_ID}"' if GA_ID else '')+(f' data-ph="{PH_KEY}" data-ph-host="{PH_HOST}"' if PH_KEY else '')+(' data-cookiebot' if CB_ID else '')+(f' data-sentry="{SENTRY_DSN}"' if SENTRY_DSN else '')
 if GA_ID:LEGAL=[(i,t,LEGAL_GA(i,x)) for i,t,x in LEGAL]
 if PH_KEY or SENTRY_DSN:LEGAL=[(i,t,LEGAL_TOOLS(i,x,PH_KEY and PH_HOST,SENTRY_DSN)) for i,t,x in LEGAL]
+if CB_ID:LEGAL=[(i,t,LEGAL_COOKIEBOT(i,x,CB_ID)) for i,t,x in LEGAL]
 CAL='https://cal.com/harashyn/1-1-consulting';FOLIO='https://sergio.harashyn.com/'
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower())
 ic=lambda n,e='':f'<svg class="ic" aria-hidden="true"{e}><use href="#i-{n}"/></svg>'
@@ -130,7 +134,7 @@ def page(f,body,active=''):
     used=set(re.findall(r'#i-([\w-]+)"',b))|({'play','pause'} if 'class="stage"' in b else set())
     sy=''.join(f'<symbol id="i-{n}"{ICONS[n]}</symbol>' for n in sorted(used))
     PAGES[f]=f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}">
+<html lang="en"><head><meta charset="utf-8">{CB_TAG}<title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}">
 {'<meta name="robots" content="noindex"><base href="/">' if lost else f'<link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large">'}<meta property="og:type" content="website"><meta property="og:site_name" content="Harashyn &amp; Partners"><meta property="og:locale" content="en_US"><meta property="og:url" content="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}share-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Harashyn &amp; Partners: Build intelligent businesses"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#faf9f5">{'' if lost else schema(f,body)}
 <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-96.png?v=2" type="image/png" sizes="96x96"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="system.css?v={VER}"><link rel="stylesheet" href="site.css?v={VER}"></head><body id="top"{GA_ATTR}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{sy}</svg>

@@ -23,8 +23,9 @@ em{font:600 max(12.5px,2.9cqw)/1 Figtree,sans-serif;letter-spacing:-.005em;borde
 .copy span+em{translate:0 0}.stack .copy>span{margin-bottom:max(8px,1.500cqw)}
 .plain{background:#e8e6db;color:#0b0b0d}.plain .copy{padding-bottom:max(56px,13cqw)}
 .plain>em{position:absolute;right:4.600cqw;bottom:4.600cqw;background:#07060f;color:#fff;font-size:max(14px,3.700cqw);padding:max(11px,2.300cqw) max(20px,5.400cqw)}
-.stack .plain{margin-top:8px}section>.plain{margin-top:18px}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+section>.plain{margin-top:8px}
+/* every gap between cards is 8px */
+.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .rail li{flex:0 0 100%;scroll-snap-align:start}
 /* the picture keeps its proportions here: the result badge sits on its drawn place */
 .case .copy{height:31.45cqw;padding-top:3.600cqw}.case>em{position:absolute;left:3.400cqw;bottom:max(9px,3.800cqw);background:#fff;color:#111;font-size:max(12px,2.900cqw);padding:max(6px,2.050cqw) max(12px,2.700cqw);min-width:25cqw;text-align:center}

@@ -4,15 +4,15 @@ import html
 CAL='https://cal.com/harashyn/1-1-consulting'
 # id, title, text, button, address, picture
 MAIN=[
-('product','Build Your Product','From idea to launch','Explore Opportunities','product-design.html'),
-('partner','AI Partner','AI agents, connected tools<br>and automated businesses','Explore AI opportunities','ai-partner.html'),
+('product','Build Your Product','From idea to launch','Explore Opportunities','index.html'),
+('partner','AI Partner','AI agents, connected tools<br>and automated businesses','Explore AI opportunities','platform.html'),
 ('sola','Explore human potential','Neuroscience and human<br>state research','Discover SOLA Method','https://solamethod.com/'),
 ]
 # id, client, text, result, address. The Cartier name is in the picture
 CASES=[
 ('cartier','Cartier','AR Try-On<br>Experience','+21% Assisted sales','case-ar-commerce.html'),
-('castle','Castle Funds','Navigate complex portfolios,<br>and financial data','+32% Faster review','https://www.behance.net/gallery/199507/Castle-Funds'),
-('auto','Automotive Partners','AI Car Management<br>Platform','−60% Design rework','https://www.behance.net/gallery/199821/Dacia-Car-Management'),
+('castle','Castle Funds','Navigate complex portfolios,<br>and financial data','+32% Faster review','work.html'),
+('auto','Automotive Partners','AI Car Management<br>Platform','−60% Design rework','work.html'),
 ]
 STROKE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>'
 FILL='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="%s"/></svg>'

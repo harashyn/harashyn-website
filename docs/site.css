@@ -124,4 +124,4 @@ h3{text-wrap:balance}
 
 /* captions and text: no single word on the last line (build.py also ties the last two words) */
 p,li,figcaption,dd,blockquote{text-wrap:pretty}
-#opportunity+#capabilities{padding-top:0}
+.nw{white-space:nowrap}.mb{display:none}@media(max-width:760px){.mb{display:inline}}

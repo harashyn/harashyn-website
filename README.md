@@ -31,6 +31,12 @@ Every primary button (`btn(..., 'dark')`) is yellow, `--cta` in `src/site.css`.
 - Each link has an id. After consent, a click sends `connect_<id>` to Google Analytics and `connect_click` with `link` to PostHog.
 - Put a source in the address on every profile, for example `harashyn.com/connect?utm_source=instagram&utm_medium=social`.
 
+## Design system /design-system
+
+`docs/design-system/` is the ready documentation page of the Harashyn & Partners Design System 2.12.01, in English and Russian. `src/build.py` does not build it. The source is `packages/hp` in the private repository `ai-studio-design-system`.
+
+To update it, run `npm run hp:docs -- -- --site` there, copy `packages/hp/docs-dist/site/` over `docs/design-system/`, keep `fonts/`, and set the date `DS` in `src/build.py`.
+
 ## SEO
 
 `src/seo.py` holds the search title and description of every page. Titles are up to 60 characters and carry the company name only on the home page; descriptions are 110 to 160 characters and unique. The build prints a warning when a rule is broken. It also writes the structured data, image sizes, `sitemap.xml` with the date of each page's last change, and `404.html`.

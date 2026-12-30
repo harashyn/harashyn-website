@@ -261,7 +261,9 @@ for f in ['system.css','site.css','site.js','connect.css','connect.js']:(OUT/f).
 for f in (SRC/'icons').iterdir():(OUT/f.name).write_bytes(f.read_bytes())
 (OUT/'site.webmanifest').write_text(json.dumps({'name':'Harashyn & Partners','short_name':'Harashyn','start_url':'/','display':'browser','background_color':'#faf9f5','theme_color':'#faf9f5','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in (192,512)]}))
 (OUT/'CNAME').write_text('harashyn.com\n');(OUT/'.nojekyll').write_text('')
-(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://harashyn.com/{"" if f=="index.html" else "connect" if f=="connect.html" else f}</loc><lastmod>{MOD[f]}</lastmod></url>' for f in PAGES if f!='404.html')+'</urlset>')
+# docs/design-system/ is built in the design system repository, see README; the build only lists it in the sitemap
+DS='2026-12-30'
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://harashyn.com/{"" if f=="index.html" else "connect" if f=="connect.html" else f}</loc><lastmod>{MOD[f]}</lastmod></url>' for f in PAGES if f!='404.html')+f'<url><loc>https://harashyn.com/design-system/</loc><lastmod>{DS}</lastmod></url>'+'</urlset>')
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://harashyn.com/sitemap.xml\n')
 ids={f:set(re.findall(r'\bid="([^"]+)"',h)) for f,h in PAGES.items()};bad=0
 for f,h in PAGES.items():

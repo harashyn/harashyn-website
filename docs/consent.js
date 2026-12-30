@@ -44,14 +44,15 @@ const note=()=>{const n=document.getElementById('consent-note');if(n)n.textConte
 const signal={en:'Your browser sends a Global Privacy Control signal, so everything optional is off unless you turn it on here.',ru:'Ваш браузер передаёт сигнал Global Privacy Control, поэтому всё необязательное выключено, пока вы не включите это здесь.'};
 const cat=(title,description,linkedCategory)=>({title,description,linkedCategory});
 const text=(l,t)=>({
-  consentModal:{title:t.title,description:`${t.text} <a class="cc__link" href="legal.html#cookies">${t.policy}</a>`,acceptAllBtn:t.accept,acceptNecessaryBtn:t.reject,showPreferencesBtn:t.prefs},
+  consentModal:{title:t.title,description:`${t.text} <a class="cc__link" href="legal.html#cookies">${t.policy}</a>`,acceptAllBtn:t.yes||t.accept,acceptNecessaryBtn:t.no||t.reject,showPreferencesBtn:t.prefs},
   preferencesModal:{title:t.dialog,acceptAllBtn:t.accept,acceptNecessaryBtn:t.reject,savePreferencesBtn:t.save,closeIconLabel:t.close,
     sections:[...(gpc?[{description:signal[l]}]:[]),cat(t.c[0],t.c[1],'necessary'),cat(t.c[2],t.c[3],'analytics'),cat(t.c[4],t.c[5],'marketing'),cat(t.c[6],t.c[7],'functional'),
       {description:`<a class="cc__link" href="legal.html#cookies">${t.policy}</a> · <a class="cc__link" href="legal.html#privacy">${t.privacy}</a>`}]}});
 const translations={
   en:text('en',{title:'Your privacy matters',text:'We use cookies to improve your experience, understand website usage, and support relevant marketing. You can accept, reject, or manage your preferences.',accept:'Accept all',reject:'Reject all',prefs:'Preferences',save:'Save preferences',close:'Close',dialog:'Cookie preferences',policy:'Cookie Policy',privacy:'Privacy Policy',
     c:['Essential','Required for core website functionality and security. Always enabled.','Analytics','Website performance, visitor behavior and conversion measurement. Google Analytics and PostHog.','Marketing','Advertising, remarketing and campaign attribution. Not used on this website today.','Functional','Optional functionality and third-party integrations. Not used on this website today.']}),
-  ru:text('ru',{title:'Ваша приватность важна',text:'Мы используем cookies, чтобы улучшать сайт, понимать, как им пользуются, и показывать уместный маркетинг. Вы можете принять их, отклонить или настроить.',accept:'Принять все',reject:'Отклонить все',prefs:'Настройки',save:'Сохранить выбор',close:'Закрыть',dialog:'Настройки cookies',policy:'О cookies',privacy:'Приватность',
+  ru:text('ru',{title:'Ваша приватность важна',text:'Мы используем cookies, чтобы улучшать сайт, понимать, как им пользуются, и показывать уместный маркетинг. Вы можете принять их, отклонить или настроить.',accept:'Принять все',reject:'Отклонить все',yes:'Принять',no:'Отклонить', /* shorter in the banner, to fit a phone */
+    prefs:'Настройки',save:'Сохранить выбор',close:'Закрыть',dialog:'Настройки cookies',policy:'О cookies',privacy:'Приватность',
     c:['Необходимые','Нужны для работы и безопасности сайта. Всегда включены.','Аналитика','Работа сайта, поведение посетителей и измерение конверсий. Google Analytics и PostHog.','Маркетинг','Реклама, ремаркетинг и оценка кампаний. Сейчас на сайте не используется.','Функциональные','Дополнительные функции и сторонние сервисы. Сейчас на сайте не используются.']})};
 
 /* The page stays usable while the banner is open, so it must not claim to be modal. Category texts start open. Clicks here are never counted */

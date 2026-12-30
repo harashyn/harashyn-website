@@ -8,7 +8,7 @@ FORM_KEY='09270cad-249e-4e16-a129-819d98f9afee'
 # Google Analytics 4 measurement ID (G-...). Empty: no analytics code, no banner, and the Legal page says so.
 GA_ID='G-XNMVPNQNVC'
 # PostHog project key (phc_...) and region ('us' or 'eu'); Sentry DSN (https://...ingest...). Both are public by design. Empty: not loaded and not in the Legal text.
-PH_KEY='';PH_HOST='us'
+PH_KEY='phc_oSSDxFKLCd6nDRxeMX8JXZ7fc5BV2UsvRdrByvUU3jjD';PH_HOST='us'
 SENTRY_DSN=''
 GA_ATTR=(f' data-ga="{GA_ID}"' if GA_ID else '')+(f' data-ph="{PH_KEY}" data-ph-host="{PH_HOST}"' if PH_KEY else '')+(f' data-sentry="{SENTRY_DSN}"' if SENTRY_DSN else '')
 if GA_ID:LEGAL=[(i,t,LEGAL_GA(i,x)) for i,t,x in LEGAL]

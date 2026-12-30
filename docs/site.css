@@ -133,3 +133,11 @@ p,li,figcaption,dd,blockquote{text-wrap:pretty}
 .arr,.arr button{flex:none}
 /* the logo inverted on the dark footer */
 .foot .logo svg path{fill:#fff}.foot .logo svg path:first-child{fill:#363636}
+
+/* product pictures */
+.shot,.ih .cv{display:block;width:100%;height:auto;border-radius:16px;padding:0}.capx .cv{display:block;width:100%;height:auto;aspect-ratio:1197/903;object-fit:cover;object-position:0 0;padding:0}.capx:last-child .cv{object-position:50% 50%}
+@media(min-width:1001px){.capx:nth-child(-n+2) .cv,.capx:nth-child(n+6) .cv{aspect-ratio:16/10}}
+@media(min-width:681px) and (max-width:1000px){.capx:last-child .cv{aspect-ratio:2/1}}
+/* founder: photo beside the text, above it on phones */
+.person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(32px,6vw,96px);align-items:center}.portrait{display:block;width:100%;height:auto;border-radius:16px}.person h2{margin-bottom:22px}
+@media(max-width:760px){#founder{padding-top:0}.person{grid-template-columns:minmax(0,1fr)}.portrait{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));border-radius:0}}

@@ -141,3 +141,9 @@ p,li,figcaption,dd,blockquote{text-wrap:pretty}
 /* founder: photo beside the text, above it on phones */
 .person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(32px,6vw,96px);align-items:center}.portrait{display:block;width:100%;height:auto;border-radius:16px}.person h2{margin-bottom:22px}
 @media(max-width:760px){#founder{padding-top:0}.person{grid-template-columns:minmax(0,1fr)}.portrait{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));border-radius:0}}
+
+/* sizes in the HTML keep the layout still while pictures load; the style rules above still decide the size on screen */
+:where(img){width:auto;height:auto}
+.body h2{font:600 clamp(21px,2vw,26px)/1.25 var(--sans);letter-spacing:-.02em}
+/* footer: the first line under a heading keeps the same step as the lines below it */
+.miss h3+a{margin-top:6px}.miss h3+p{margin-top:10px}

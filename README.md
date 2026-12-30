@@ -16,3 +16,7 @@ Every primary button (`btn(..., 'dark')`) is yellow, `--cta` in `src/site.css`.
 ## Google Analytics
 
 `GA_ID` in `src/build.py` puts Google Analytics on every page and switches the Privacy Policy and Cookie Notice to the matching text. Visitors in Europe (by time zone) are asked first; everyone can turn it off in the Cookie Notice. Only harashyn.com is counted, not local copies.
+
+## SEO
+
+`src/seo.py` holds the search title and description of every page. Titles are up to 60 characters and carry the company name only on the home page; descriptions are 110 to 160 characters and unique. The build prints a warning when a rule is broken. It also writes the structured data, image sizes, `sitemap.xml` with the date of each page's last change, and `404.html`.

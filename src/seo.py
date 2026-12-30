@@ -27,7 +27,7 @@ SEO={
 'partnership-audit.html':('Partnership Audit: Find Ways to Earn Together','Answer a few questions and get three preliminary collaboration ideas for your company. It runs in your browser, and answers stay there until you send them.'),
 'company.html':('About Us: Product Strategy, Design and AI','Product strategy, experience design and technology that help companies adopt AI. Founded by Sergio Harashyn, a product designer with 15+ years of experience.'),
 'contact.html':('Contact Us: Book a Consultation or a Call','Tell us about your business and what you want to achieve. Send a request, book a call in the calendar or write to sergio@harashyn.com to get started.'),
-'legal.html':('Privacy Policy, Terms of Use and Cookie Notice','Read our privacy policy, terms of use, cookie notice, AI and audit disclaimer, intellectual property terms and accessibility statement in one place.'),
+'legal.html':('Privacy Policy, Terms of Service and Cookie Policy','Read our privacy policy, terms of service, cookie policy, AI and audit disclaimer, intellectual property terms and accessibility statement in one place.'),
 'sitemap.html':('Site Map: All Pages and Services','Find every page of the website in one list: services, AI platform capabilities, business solutions, case studies, engagement models and legal information.'),
 '404.html':('Page Not Found','This page does not exist or has moved. Go back to the home page, explore our services and case studies, or contact us and we will help you find it.'),
 }

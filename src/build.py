@@ -13,13 +13,10 @@ GA_ID='G-XNMVPNQNVC'
 # PostHog project key (phc_...) and region ('us' or 'eu'); Sentry DSN (https://...ingest...). Both are public by design. Empty: not loaded and not in the Legal text.
 PH_KEY='phc_oSSDxFKLCd6nDRxeMX8JXZ7fc5BV2UsvRdrByvUU3jjD';PH_HOST='us'
 SENTRY_DSN=''
-# Cookiebot Domain Group ID (public by design). Set: Cookiebot asks for consent and our own banner is not shown. Empty: our own banner works.
-CB_ID=''
-CB_TAG=f'<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{CB_ID}" data-blockingmode="none" data-consentmode="disabled" async></script>' if CB_ID else ''
-GA_ATTR=(f' data-ga="{GA_ID}"' if GA_ID else '')+(f' data-ph="{PH_KEY}" data-ph-host="{PH_HOST}"' if PH_KEY else '')+(' data-cookiebot' if CB_ID else '')+(f' data-sentry="{SENTRY_DSN}"' if SENTRY_DSN else '')
+GA_ATTR=(f' data-ga="{GA_ID}"' if GA_ID else '')+(f' data-ph="{PH_KEY}" data-ph-host="{PH_HOST}"' if PH_KEY else '')+(f' data-sentry="{SENTRY_DSN}"' if SENTRY_DSN else '')
 if GA_ID:LEGAL=[(i,t,LEGAL_GA(i,x)) for i,t,x in LEGAL]
 if PH_KEY or SENTRY_DSN:LEGAL=[(i,t,LEGAL_TOOLS(i,x,PH_KEY and PH_HOST,SENTRY_DSN)) for i,t,x in LEGAL]
-if CB_ID:LEGAL=[(i,t,LEGAL_COOKIEBOT(i,x,CB_ID)) for i,t,x in LEGAL]
+if GA_ID:LEGAL=[(i,t,LEGAL_CONSENT(i,x)) for i,t,x in LEGAL]
 CAL='https://cal.com/harashyn/1-1-consulting';FOLIO='https://sergio.harashyn.com/'
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower())
 ic=lambda n,e='':f'<svg class="ic" aria-hidden="true"{e}><use href="#i-{n}"/></svg>'
@@ -104,7 +101,7 @@ def typeset(h):
     def pair(m):return m[0] if len(m[1])+len(m[2])>24 else f'{m[1]}\u00a0{m[2]}{m[3]}'
     return re.sub(r'([^\s<>"=]+) ([^\s<>"=]+)((?:</(?:a|b|span)>)*</(?:p|h[34]|figcaption|li|dd|blockquote)>)',pair,h)
 # version tag on css/js links, so a phone never shows new pages with an old cached style file
-VER=hashlib.md5(b''.join((SRC/f).read_bytes() for f in ['system.css','site.css','site.js'])).hexdigest()[:8]
+VER=hashlib.md5(b''.join((SRC/f).read_bytes() for f in ['system.css','site.css','site.js','consent/vendor.js','consent/consent.js','consent/vendor.css','consent/consent.css'])).hexdigest()[:8]
 SITE='https://harashyn.com/'
 ORG={'@type':'Organization','@id':SITE+'#organization','name':'Harashyn & Partners','alternateName':'H&P','legalName':'Globalsoftinvest Inc.','url':SITE,'logo':SITE+'icon-512.png','email':'sergio@harashyn.com','description':SEO['index.html'][1],'founder':{'@id':SITE+'#founder'},'sameAs':['https://www.linkedin.com/in/harashyn','https://www.instagram.com/sergio.harashyn/']}
 FOUNDER={'@type':'Person','@id':SITE+'#founder','name':'Sergio Harashyn','jobTitle':'Product Designer, Founder','image':SITE+'assets/sergio-harashyn.webp','url':FOLIO,'sameAs':['https://www.linkedin.com/in/harashyn']}
@@ -123,7 +120,7 @@ def page(f,body,active=''):
     title,desc=(html.escape(x) for x in SEO[f]);url=SITE+('' if f=='index.html' else f);lost=f=='404.html'
 
     nav=''.join(f'<a href="{u}"{" aria-current=page" if u==(active or f) else ""}>{t}</a>' for t,u in NAV)
-    fold=lambda g,l,o='':f'<details{o}><summary>{g}</summary><div>'+''.join(f'<a href="{u}"'+(' target="_blank" rel="noopener"' if u.startswith('http') else '')+f'>{t}</a>' for t,u in l)+'</div></details>'
+    fold=lambda g,l,o='':f'<details{o}><summary>{g}</summary><div>'+''.join(f'<a href="{u}"'+(' target="_blank" rel="noopener"' if u.startswith('http') else ' class="ph-no-capture" data-cookie-settings role="button"' if u.endswith('#cookie-settings') else '')+f'>{t}</a>' for t,u in l)+'</div></details>'
     groups=''.join(fold(g,l,' open') for g,l in FOOT)
     menu=''.join(fold(g,l) for g,l in MENU)
     last=body.rfind('<section id="contact">');main,close=(body[:last],body[last:]) if last>0 else (body,'')
@@ -132,12 +129,12 @@ def page(f,body,active=''):
 <main id="main"{' class="case"' if f.startswith('case-') else ''}>{main}</main>
 {close}
 <footer class="foot"{'' if close else ' style="padding-top:56px"'}><div class="wrap"><nav class="fg" aria-label="Footer">{groups}</nav><div class="miss"><div><h3>Our mission</h3><p>Help companies build intelligent products, bring people and AI together, and create meaningful business outcomes through responsible technology.</p></div><div><h3>Let’s work together</h3><a href="partnership-audit.html">Explore partnership opportunities</a><a href="contact.html">Start a conversation</a></div></div><div class="end"><a class="logo" href="index.html" aria-label="Harashyn &amp; Partners, home">{LOGO}</a><span class="small">© 2027 Sergio Harashyn</span></div></div></footer>
-<script src="site.js?v={VER}"></script></body></html>'''
+<script src="site.js?v={VER}"></script><script src="consent.js?v={VER}" defer></script></body></html>'''
     b=typeset(b)
     used=set(re.findall(r'#i-([\w-]+)"',b))|({'play','pause'} if 'class="stage"' in b else set())
     sy=''.join(f'<symbol id="i-{n}"{ICONS[n]}</symbol>' for n in sorted(used))
     PAGES[f]=f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">{CB_TAG}<title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}">
+<html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}">
 {'<meta name="robots" content="noindex"><base href="/">' if lost else f'<link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large">'}<meta property="og:type" content="website"><meta property="og:site_name" content="Harashyn &amp; Partners"><meta property="og:locale" content="en_US"><meta property="og:url" content="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}share-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Harashyn &amp; Partners: Build intelligent businesses"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#faf9f5">{'' if lost else schema(f,body)}
 <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-96.png?v=2" type="image/png" sizes="96x96"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="system.css?v={VER}"><link rel="stylesheet" href="site.css?v={VER}"></head><body id="top"{GA_ATTR}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{sy}</svg>
@@ -225,7 +222,7 @@ page('company.html',b+final('Let’s find the right opportunity.','Start with a 
 opts=''.join(f'<option>{x}</option>' for x in ['AI Partner','AI Services','Product Development','Business Automation','Launch a new product','Automate your operations','Integrate AI','Scale your business','Consulting','Subscription','Custom project','Partnership Audit','Other'])
 b=hero([('Contact','')],'Let’s build what’s next.','Tell us about your business and what you want to achieve.',[btn('Pick a time in the calendar',CAL,'dark'),btn('sergio@harashyn.com','mailto:sergio@harashyn.com')])
 b+=sec(f'''<div class="ag"><div><h2>What to expect.</h2><p>We’ll explore your business objectives, clarify the challenges and discuss possible next steps.</p><ul class="ticks"><li>Initial discovery<br><span class="small" style="font-weight:400">Clarify objectives, existing workflows and key constraints.</span></li><li>Possible next steps<br><span class="small" style="font-weight:400">Identify an appropriate audit, advisory engagement or pilot proposal.</span></li></ul>{btn('Start Partnership Audit','partnership-audit.html')}</div>
-<div class="box"><div><h3>Book a consultation</h3><p>Tell us what you need. Your request goes straight to our inbox.</p><form id="lead" class="ph-no-capture" data-key="{FORM_KEY}"><div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="two2"><label class="fl">Name<input id="l-name" name="name" autocomplete="name" required placeholder="Your name"></label><label class="fl">Work email<input id="l-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label></div><label class="fl">Company<input id="l-company" name="company" autocomplete="organization" placeholder="Company name"></label><label class="fl">Interested in<select id="l-interest" name="interest"><option value="">Select an option</option>{opts}</select></label><label class="fl">What would you like to achieve?<textarea id="l-message" name="message" required placeholder="Tell us about your goals and context"></textarea></label><button class="btn dark">Send request</button><p class="small" id="lead-status" role="status"></p><p class="small">We use your details only to answer your request. See our <a href="legal.html#privacy">Privacy Policy</a> and <a href="legal.html#terms">Terms of Use</a>.</p></form></div>
+<div class="box"><div><h3>Book a consultation</h3><p>Tell us what you need. Your request goes straight to our inbox.</p><form id="lead" class="ph-no-capture" data-key="{FORM_KEY}"><div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="two2"><label class="fl">Name<input id="l-name" name="name" autocomplete="name" required placeholder="Your name"></label><label class="fl">Work email<input id="l-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label></div><label class="fl">Company<input id="l-company" name="company" autocomplete="organization" placeholder="Company name"></label><label class="fl">Interested in<select id="l-interest" name="interest"><option value="">Select an option</option>{opts}</select></label><label class="fl">What would you like to achieve?<textarea id="l-message" name="message" required placeholder="Tell us about your goals and context"></textarea></label><button class="btn dark">Send request</button><p class="small" id="lead-status" role="status"></p><p class="small">We use your details only to answer your request. See our <a href="legal.html#privacy">Privacy Policy</a> and <a href="legal.html#terms">Terms of Service</a>.</p></form></div>
 <div id="lead-sent" class="ph-no-capture" hidden><h3 tabindex="-1">Your request is sent.</h3><p>Thank you. We will reply to <b id="lead-to"></b>. You can also pick a time for a call now.</p><div class="row" style="margin-top:16px">{btn('Pick a time in the calendar',CAL,'dark')}</div></div>
 <div id="lead-done" class="ph-no-capture" hidden><h3 tabindex="-1">Your request was not sent.</h3><p>Something went wrong on the way, but your text is safe. Open it in your email app, or copy it and write to sergio@harashyn.com.</p><textarea id="lead-text" readonly aria-label="Request text"></textarea><div class="row" style="margin-top:16px"><a class="btn dark" id="lead-mail" href="mailto:sergio@harashyn.com">Open in email</a><button class="btn" id="lead-copy">Copy text</button><button class="btn" id="lead-edit">Edit</button></div><p class="small" id="lead-note" role="status" style="margin-top:10px"></p></div></div></div>''','alt')
 b+=sec(hl('Not sure where to start?')+grid(2,[card('Explore services','See the two main ways to work with H&amp;P.',btn('Opportunity','opportunity.html')),card('Explore partnership','Discover potential collaboration models.',btn('Partnership Audit','partnership-audit.html'))]))
@@ -255,6 +252,7 @@ PAGES={f:re.sub(r'<img [^>]*?src="(assets/[^"]+\.webp)"[^>]*>',sized,h) for f,h 
 bare=lambda h:re.sub(r'\?v=\w+','',h);old=dict(re.findall(r'<loc>'+SITE+r'([^<]*)</loc><lastmod>([^<]*)',(OUT/'sitemap.xml').read_text()));today=datetime.date.today().isoformat()
 MOD={f:old.get('' if f=='index.html' else f,today) if (OUT/f).exists() and bare((OUT/f).read_text())==bare(h) else today for f,h in PAGES.items()}
 for f,h in PAGES.items():(OUT/f).write_text(h)
+for f in ['consent.js','consent.css']:(OUT/f).write_text((SRC/'consent'/f.replace('consent','vendor')).read_text().rstrip()+'\n'+(SRC/'consent'/f).read_text())
 for f in ['system.css','site.css','site.js']:(OUT/f).write_text((SRC/f).read_text())
 for f in (SRC/'icons').iterdir():(OUT/f.name).write_bytes(f.read_bytes())
 (OUT/'site.webmanifest').write_text(json.dumps({'name':'Harashyn & Partners','short_name':'Harashyn','start_url':'/','display':'browser','background_color':'#faf9f5','theme_color':'#faf9f5','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in (192,512)]}))

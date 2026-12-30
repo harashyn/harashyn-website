@@ -176,7 +176,7 @@ for s in SOLUTIONS:
     page(s['u'],T(s['n']),s['long'],b+final('Let’s explore the right next step.',s['long'],btn('Book a consultation',u,'dark')),'solutions.html')
 
 # Work and cases
-b=hero([('Work','')],'Real work. Measurable results.','Representative projects from the founder’s experience and current studio initiatives. Explore the problem, design approach and evidence for each case.',[btn('Explore services','opportunity.html','dark')])+work('Selected work').replace('<section','<section style="padding-top:0"')
+b=hero([('Work','')],'Measurable results','Representative projects from the founder’s experience and current studio initiatives. Explore the problem, design approach and evidence for each case.',[btn('Explore services','opportunity.html','dark')])+work('Selected work').replace('<section','<section style="padding-top:0"')
 page('work.html',T('Work'),'Rover ERP, AI Decision Platform, AR Commerce and AI Studio.',b+recs()+final('Have a similar challenge?','Let’s explore how the experience can inform your project.',book))
 for i,c in enumerate(CASES):
     n=CASES[(i+1)%len(CASES)];nums=''.join(f'<div><dt>{a}</dt><dd>{v}</dd></div>' for a,v in c['m'])

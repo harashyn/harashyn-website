@@ -1,0 +1,32 @@
+# Takes the published texts from Sanity, rebuilds the site and commits it when something changed.
+name: Update texts from Sanity
+on:
+  schedule: [{cron: '7,22,37,52 * * * *'}]
+  repository_dispatch: {types: [sanity]}
+  workflow_dispatch:
+permissions: {contents: write, pages: write, actions: write}
+concurrency: {group: update-texts}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {GH_TOKEN: '${{ github.token }}', PYTHONDONTWRITEBYTECODE: '1', TZ: America/Los_Angeles}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - run: python3 src/cms.py sync
+      - name: Build and publish
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "No new texts"; exit 0; fi
+          python3 src/build.py | tee /tmp/build.txt
+          grep -q ' 0 broken links' /tmp/build.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Update texts from Sanity'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Keep the schedule on (GitHub stops it after 60 quiet days)
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update-texts.yml/enable" || true

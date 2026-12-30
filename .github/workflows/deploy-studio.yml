@@ -1,0 +1,27 @@
+# Publishes the editor at https://harashyn.sanity.studio. Needs the repository secret SANITY_AUTH_TOKEN (a Sanity token that may deploy studios).
+name: Deploy Sanity Studio
+on:
+  push: {branches: [main], paths: ['studio/**', '.github/workflows/deploy-studio.yml']}
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: deploy-studio}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: {run: {working-directory: studio}}
+    env: {HAS_TOKEN: "${{ secrets.SANITY_AUTH_TOKEN != '' }}"}
+    steps:
+      - if: env.HAS_TOKEN != 'true'
+        working-directory: .
+        run: echo "::warning::Add the repository secret SANITY_AUTH_TOKEN, then run this workflow again"
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v5
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/setup-node@v5
+        with: {node-version: 24}
+      - if: env.HAS_TOKEN == 'true'
+        run: npm ci && npm run check
+      - if: env.HAS_TOKEN == 'true'
+        run: npx sanity deploy --url harashyn --yes
+        env: {SANITY_AUTH_TOKEN: '${{ secrets.SANITY_AUTH_TOKEN }}'}

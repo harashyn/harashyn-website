@@ -2,6 +2,9 @@
 import datetime,hashlib,json,re,html,pathlib
 from content import *
 from seo import SEO
+import cms
+QUOTES=cms.apply(CASES,QUOTES,SEO,fig)
+MENU=[(g,[(next((c['n'] for c in CASES if c['u']==u),t),u) for t,u in l]) for g,l in MENU]
 SRC=pathlib.Path(__file__).parent;OUT=SRC.parent/'docs';ICONS=json.loads((SRC/'icons.json').read_text());LOGO=(SRC/'logo.svg').read_text()
 # Web3Forms access key: public by design, it can only send mail to our own inbox. Empty: the form falls back to the visitor's email app.
 FORM_KEY='09270cad-249e-4e16-a129-819d98f9afee'
@@ -70,7 +73,7 @@ def process(steps,h='How we work.',p='A focused process from discovery through d
     return sec(hl(h,p)+'<ol class="track">'+''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in steps)+'</ol>','alt','process')
 
 def recs():
-    q=''.join(f'<li><img class="face" src="assets/person-{i+1}.webp" alt="" loading="lazy"><blockquote>“{a}”</blockquote><div class="who"><p><b>{b}</b><br><span class="small">{c}</span></p><span class="co">{d}</span></div></li>' for i,(a,b,c,d) in enumerate(QUOTES))
+    q=''.join(f'<li>{f}<blockquote>“{a}”</blockquote><div class="who"><p><b>{b}</b><br><span class="small">{c}</span></p><span class="co">{d}</span></div></li>' for a,b,c,d,f in QUOTES)
     return sec(f'<div class="rh"><div><h2>Relationships built on results</h2><p class="small" style="margin-top:10px">Firsthand perspectives from the people behind the products and businesses we’ve helped shape.</p></div><div class="arr"><button id="rp" aria-label="Previous recommendation">{ic("arrow-left")}</button><button id="rn" aria-label="Next recommendation">{ic("arrow-right")}</button></div></div><ul class="rail" id="rail" tabindex="0" aria-label="Recommendations">{q}</ul>','','recs')
 
 def pricing(more=False):

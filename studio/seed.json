@@ -1,0 +1,491 @@
+[
+ {
+  "_id": "case-rover",
+  "_type": "caseStudy",
+  "name": "Rover ERP",
+  "category": "Enterprise",
+  "context": "Founder experience",
+  "summary": "Enterprise operations and workflow redesign.",
+  "coverFile": "rover-erp.webp",
+  "imageAlt": "Redesigned Rover ERP dashboard with stock totals, cash flow and a product table",
+  "metrics": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Workflow efficiency",
+    "value": "+35%"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "User errors",
+    "value": "−27%"
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Onboarding performance",
+    "value": "+41%"
+   }
+  ],
+  "metricsNote": "Reported project outcomes.",
+  "headline": "Transforming complexity into operational efficiency.",
+  "overview": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Context",
+    "value": "Founder experience"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Domain",
+    "value": "Enterprise ERP"
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Company",
+    "value": "Zumasys"
+   },
+   {
+    "_key": "k4",
+    "_type": "pair",
+    "label": "Role",
+    "value": "Lead Product Designer"
+   },
+   {
+    "_key": "k5",
+    "_type": "pair",
+    "label": "Industry",
+    "value": "Manufacturing & Distribution"
+   },
+   {
+    "_key": "k6",
+    "_type": "pair",
+    "label": "Period",
+    "value": "2023–2024"
+   }
+  ],
+  "challengeTitle": "Powerful functionality. Unnecessary complexity.",
+  "challenge": [
+   "Rover ERP supported critical business operations across multiple departments. The challenge was to simplify complex workflows and modernize the user experience without compromising the depth of enterprise functionality.",
+   "The redesign focused on improving information hierarchy, reducing interaction complexity, and establishing consistent patterns across the product ecosystem."
+  ],
+  "decisionsTitle": "Problems and systematic answers.",
+  "decisions": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Complex navigation",
+    "value": "Unified information architecture"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Dense data tables",
+    "value": "Clear visual hierarchy"
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Repetitive data entry",
+    "value": "Streamlined forms and task flows"
+   },
+   {
+    "_key": "k4",
+    "_type": "pair",
+    "label": "Inconsistent interfaces",
+    "value": "Reusable interaction patterns"
+   },
+   {
+    "_key": "k5",
+    "_type": "pair",
+    "label": "Product scalability",
+    "value": "Shared design system"
+   }
+  ],
+  "seoTitle": "Rover ERP Redesign Case Study",
+  "seoDescription": "How the Rover ERP redesign for Zumasys raised workflow efficiency by 35% and cut user errors by 27% with clear hierarchy and a shared design system.",
+  "figures": [
+   {
+    "_key": "k1",
+    "_type": "figure",
+    "file": "erp-before.webp",
+    "alt": "Rover ERP before the redesign: dense screens and inconsistent patterns",
+    "caption": "Before: dense interfaces, inconsistent patterns, complex data entry."
+   },
+   {
+    "_key": "k2",
+    "_type": "figure",
+    "file": "erp-after.webp",
+    "alt": "Rover ERP after the redesign: clear hierarchy and shared components",
+    "caption": "After: clear hierarchy, standardized components, streamlined workflows."
+   }
+  ]
+ },
+ {
+  "_id": "case-ai-decision",
+  "_type": "caseStudy",
+  "name": "AI Decision Platform",
+  "category": "AI",
+  "context": "Founder experience",
+  "summary": "Human-centered AI decision support for enterprise workflows.",
+  "coverFile": "rover-ai-2.webp",
+  "imageAlt": "Rover AI Packing Slip Matcher: a packing slip is extracted, matched to a purchase order and posted to the ERP",
+  "metrics": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Faster workflow completion",
+    "value": "+28%"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Support requests",
+    "value": "−35%"
+   }
+  ],
+  "metricsNote": "Reported portfolio outcomes from usability testing and task completion benchmarks, not production analytics.",
+  "headline": "Designing intelligence into enterprise workflows.",
+  "overview": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Context",
+    "value": "Founder experience"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Domain",
+    "value": "Enterprise AI"
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Product",
+    "value": "Rover AI, by Zumasys"
+   },
+   {
+    "_key": "k4",
+    "_type": "pair",
+    "label": "Role",
+    "value": "Lead Product Designer"
+   },
+   {
+    "_key": "k5",
+    "_type": "pair",
+    "label": "Industry",
+    "value": "Manufacturing & Distribution"
+   },
+   {
+    "_key": "k6",
+    "_type": "pair",
+    "label": "Status",
+    "value": "Design delivered to engineering"
+   }
+  ],
+  "challengeTitle": "The problem wasn’t a lack of functionality. It was fragmented decision-making.",
+  "challenge": [
+   "Enterprise teams relied on multiple disconnected workflows across orders, inventory, finance, production, and documentation. Routine tasks meant switching between modules and manually reconciling information.",
+   "The challenge was to introduce AI into an established ERP without disrupting existing workflows, compromising operational accuracy, or removing human control over critical decisions."
+  ],
+  "decisionsTitle": "Four choices that shaped the product.",
+  "decisions": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "AI Assistant over traditional navigation",
+    "value": "Conversational interaction as a complementary entry point, so people navigate fewer ERP modules."
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Semantic search over keyword search",
+    "value": "People find information through intent and context rather than exact terminology."
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Recommendations over autonomous AI",
+    "value": "Each recommendation comes with supporting information, so users can evaluate it before committing."
+   },
+   {
+    "_key": "k4",
+    "_type": "pair",
+    "label": "Human-in-the-loop automation",
+    "value": "Repetitive work is automated. Critical business decisions keep human approval."
+   }
+  ],
+  "seoTitle": "AI Decision Platform Case Study for ERP",
+  "seoDescription": "AI decision support inside ERP: 28% faster workflow completion and 35% fewer support requests in testing, with a person approving every critical step."
+ },
+ {
+  "_id": "case-ar-commerce",
+  "_type": "caseStudy",
+  "name": "AR Commerce",
+  "category": "Digital product",
+  "context": "Founder experience",
+  "summary": "Augmented reality product experience for luxury retail.",
+  "coverFile": "cartier.webp",
+  "imageAlt": "A hand under a lamp and a tablet that shows it wearing a diamond ring",
+  "metrics": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Assisted sales",
+    "value": "+21%"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Customer waiting time",
+    "value": "−52%"
+   }
+  ],
+  "metricsNote": "Reported project outcomes. Photo: Cartier.",
+  "headline": "Cartier: The Looking Glass. Luxury retail through augmented reality.",
+  "overview": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Context",
+    "value": "Founder experience"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Domain",
+    "value": "Retail / AR"
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Brand",
+    "value": "Cartier"
+   },
+   {
+    "_key": "k4",
+    "_type": "pair",
+    "label": "Role",
+    "value": "Experience Designer"
+   },
+   {
+    "_key": "k5",
+    "_type": "pair",
+    "label": "Scope",
+    "value": "Customer Journey, AR Interaction, Retail UX"
+   },
+   {
+    "_key": "k6",
+    "_type": "pair",
+    "label": "Press",
+    "value": "WIRED, Fast Company, Rapaport"
+   }
+  ],
+  "challengeTitle": "Digital innovation without compromising the human experience.",
+  "challenge": [
+   "Luxury retail is built around personal attention, craftsmanship, emotional connection, and exceptional service. The challenge was an immersive digital experience that supports product exploration and complements the personalized service.",
+   "The objective was to make technology feel like a natural extension of the boutique, not a replacement for human interaction."
+  ],
+  "decisionsTitle": "Challenges and the experience that answers them.",
+  "decisions": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Limited physical product exploration",
+    "value": "AR-assisted discovery"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Customer waiting time",
+    "value": "Interactive digital engagement"
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Unfamiliar AR technology",
+    "value": "Intuitive interaction patterns"
+   },
+   {
+    "_key": "k4",
+    "_type": "pair",
+    "label": "Luxury brand expectations",
+    "value": "Minimal, product-focused interface"
+   },
+   {
+    "_key": "k5",
+    "_type": "pair",
+    "label": "Loss of personal interaction",
+    "value": "Human-assisted experience"
+   }
+  ],
+  "seoTitle": "AR Commerce Case Study for Luxury Retail",
+  "seoDescription": "An augmented reality try-on experience for Cartier that raised assisted sales by 21% and cut customer waiting time by 52%. See the process and results.",
+  "figures": [
+   {
+    "_key": "k1",
+    "_type": "figure",
+    "file": "cartier-installation.webp",
+    "alt": "The Looking Glass installation in a retail setting",
+    "caption": "The installation: a lamp with a camera, a marker ring and a tablet. Photo: Cartier."
+   }
+  ]
+ },
+ {
+  "_id": "case-ai-studio",
+  "_type": "caseStudy",
+  "name": "AI Studio",
+  "category": "AI",
+  "context": "Studio initiative",
+  "summary": "Multi-agent orchestration and intelligent workflows.",
+  "coverFile": "ai-studio-card.webp",
+  "imageAlt": "AI Studio cockpit: agents, objectives and results waiting for a decision",
+  "metrics": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Proposed AI departments",
+    "value": "6"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Unified workspace",
+    "value": "1"
+   }
+  ],
+  "metricsNote": "Product in development, no outcome claims yet. Screens show demo data.",
+  "headline": "A workspace where AI agents do the work under human supervision.",
+  "overview": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Context",
+    "value": "Studio initiative"
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Domain",
+    "value": "AI workflow concept"
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "Company",
+    "value": "Harashyn & Partners"
+   },
+   {
+    "_key": "k4",
+    "_type": "pair",
+    "label": "Role",
+    "value": "Founding Product Designer / Design Engineer"
+   },
+   {
+    "_key": "k5",
+    "_type": "pair",
+    "label": "Period",
+    "value": "December 2026 – Present"
+   },
+   {
+    "_key": "k6",
+    "_type": "pair",
+    "label": "Status",
+    "value": "In development"
+   }
+  ],
+  "challengeTitle": "Coordinate agents, tasks and operational knowledge.",
+  "challenge": [
+   "AI Studio is our own product: a multi-agent workspace where specialized AI agents execute complex workflows.",
+   "The design approach brings an agent cockpit, workflows and human approvals together, supported by an orchestration and evaluation framework."
+  ],
+  "decisionsTitle": "What the workspace is built around.",
+  "decisions": [
+   {
+    "_key": "k1",
+    "_type": "pair",
+    "label": "Agent coordination",
+    "value": "Specialized agents work toward shared objectives in one place."
+   },
+   {
+    "_key": "k2",
+    "_type": "pair",
+    "label": "Human-in-the-loop workflow",
+    "value": "Results wait for a person’s decision before the next step."
+   },
+   {
+    "_key": "k3",
+    "_type": "pair",
+    "label": "AI operations",
+    "value": "Activity, quality and approvals are visible to the team."
+   }
+  ],
+  "seoTitle": "AI Studio: Multi-Agent Workspace Case Study",
+  "seoDescription": "Inside AI Studio, our own multi-agent workspace in development: an agent cockpit, workflows and human approvals, with an orchestration framework.",
+  "figures": [
+   {
+    "_key": "k1",
+    "_type": "figure",
+    "file": "ai-studio.webp",
+    "alt": "AI Studio interface with agents, tasks and approvals",
+    "caption": "Agent cockpit with demo data."
+   }
+  ]
+ },
+ {
+  "_id": "recommendations",
+  "_type": "recommendations",
+  "items": [
+   {
+    "_key": "k1",
+    "_type": "recommendation",
+    "person": "person-1",
+    "quote": "Sergio helped us greatly improve the UI/UX of our web-based ERP.",
+    "name": "Mike Wright",
+    "role": "Chief Technology Officer",
+    "company": "Zumasys"
+   },
+   {
+    "_key": "k2",
+    "_type": "recommendation",
+    "person": "person-2",
+    "quote": "He took our basic product vision and a few of my conceptual wireframes and gave us a beautiful interactive UX/UI design for multiple personas.",
+    "name": "Mary E. Verdan",
+    "role": "Product Management Leader",
+    "company": "BlackRock"
+   },
+   {
+    "_key": "k3",
+    "_type": "recommendation",
+    "person": "person-3",
+    "quote": "Sergio’s ability to manage difficult stakeholders is one of the key reasons we were able to win repeat business in the industry.",
+    "name": "Sergey Avdeychik",
+    "role": "Technology Leader",
+    "company": "AndersenLab"
+   },
+   {
+    "_key": "k4",
+    "_type": "recommendation",
+    "person": "person-4",
+    "quote": "Accomplishing timelines and product owner expectations is what he does the best.",
+    "name": "Patricia Skroche",
+    "role": "Digital Transformation Leader",
+    "company": "Blue Trail Software"
+   },
+   {
+    "_key": "k5",
+    "_type": "recommendation",
+    "person": "person-5",
+    "quote": "We have worked on a number of projects, and he brings incredible energy, passion, commitment, creativity, hard work, and a positive spirit.",
+    "name": "Alex Rudenko",
+    "role": "Chief Operating Officer",
+    "company": "ITMOD"
+   }
+  ]
+ }
+]

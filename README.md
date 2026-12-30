@@ -20,3 +20,11 @@ Every primary button (`btn(..., 'dark')`) is yellow, `--cta` in `src/site.css`.
 ## SEO
 
 `src/seo.py` holds the search title and description of every page. Titles are up to 60 characters and carry the company name only on the home page; descriptions are 110 to 160 characters and unique. The build prints a warning when a rule is broken. It also writes the structured data, image sizes, `sitemap.xml` with the date of each page's last change, and `404.html`.
+
+## Texts in Sanity
+
+Case studies and recommendations are edited in Sanity Studio (project `2or1gk71`, dataset `production`, public). Everything else stays in `src/content.py`.
+
+- `studio/` is the editor. `.github/workflows/deploy-studio.yml` publishes it to harashyn.sanity.studio; it needs the repository secret `SANITY_AUTH_TOKEN`.
+- `.github/workflows/update-texts.yml` runs every 15 minutes, on a `repository_dispatch` event of type `sanity`, or by hand. It writes the published texts to `src/cms.json`, rebuilds and commits. No secret is needed for that.
+- `src/cms.py` puts `src/cms.json` over `src/content.py`. A text that is empty in Sanity keeps the value from `content.py`. `python3 src/cms.py seed` writes the first set of texts for the editor.

@@ -147,3 +147,4 @@ p,li,figcaption,dd,blockquote{text-wrap:pretty}
 .body h2{font:600 clamp(21px,2vw,26px)/1.25 var(--sans);letter-spacing:-.02em}
 /* footer: the first line under a heading keeps the same step as the lines below it */
 .miss h3+a{margin-top:6px}.miss h3+p{margin-top:10px}
+span.face{display:grid;place-items:center;background:var(--g250);font-weight:600;font-size:22px}

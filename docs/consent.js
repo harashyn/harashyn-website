@@ -18,7 +18,9 @@ const drop=(s,re)=>{try{Object.keys(s).filter(k=>re.test(k)).forEach(k=>s.remove
 
 /* Google Consent Mode v2: denied by default. The Google script itself is requested only after consent to analytics */
 window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
-const signals=()=>{const g=c=>CC.acceptedCategory(c)?'granted':'denied',m=g('marketing'),f=g('functional');return {analytics_storage:g('analytics'),ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:f,personalization_storage:f}};
+/* No advertising service is connected, so the ad signals stay denied whatever the visitor allows: otherwise Google Analytics also calls doubleclick.net. Turn on together with a real marketing service */
+const ADS=false;
+const signals=()=>{const g=c=>CC.acceptedCategory(c)?'granted':'denied',m=ADS?g('marketing'):'denied',f=g('functional');return {analytics_storage:g('analytics'),ad_storage:m,ad_user_data:m,ad_personalization:m,functionality_storage:f,personalization_storage:f}};
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted'});
 
 let loaded=false,counting=false;

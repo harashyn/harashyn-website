@@ -20,7 +20,7 @@ Every primary button (`btn(..., 'dark')`) is yellow, `--cta` in `src/site.css`.
 - Categories: essential, analytics (Google Analytics, PostHog), marketing and functional (no services today). Everything optional is off until the visitor allows it, everywhere in the world.
 - The choice is kept in localStorage `hp_consent` for 182 days. Raise `REVISION` in `consent.js` when a category, service or purpose changes: visitors are asked again.
 - Global Privacy Control counts as a refusal: no banner, everything optional off, unless the visitor turns a category on.
-- Google Consent Mode v2 signals start as denied and follow the choice. Google and PostHog scripts are requested only after consent, and only on harashyn.com.
+- Google Consent Mode v2 signals start as denied and follow the choice. The ad signals stay denied while no marketing service is connected (`ADS` in `consent.js`). Google and PostHog scripts are requested only after consent, and only on harashyn.com.
 - Keys: `GA_ID`, `PH_KEY`, `SENTRY_DSN` in `src/build.py`. The Legal texts follow them.
 - Texts are in English and Russian, by the browser's language. Dark colours apply when the page sets `data-theme="dark"`.
 

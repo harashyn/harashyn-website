@@ -1,5 +1,5 @@
 """Builds the static site: python3 src/build.py writes HTML, CSS and JS into docs/."""
-import json,re,html,pathlib
+import hashlib,json,re,html,pathlib
 from content import *
 SRC=pathlib.Path(__file__).parent;OUT=SRC.parent/'docs';ICONS=json.loads((SRC/'icons.json').read_text());LOGO=(SRC/'logo.svg').read_text()
 # Web3Forms access key: public by design, it can only send mail to our own inbox. Empty: the form falls back to the visitor's email app.
@@ -72,7 +72,7 @@ def recs():
 def pricing(more=False):
     return sec(hl('Work with us your way.','Choose the level of support that fits your goals, scope and stage.')+grid(3,[card(n,d,btn('Get started','contact.html#'+slug(n)),extra=f'<ul class="ticks">{"".join(f"<li>{x}</li>" for x in [r]+it)}</ul>') for n,d,r,it in PRICING])+(row(btn('Configure your subscription','pricing.html#calculator'),c='mt') if more else ''),'','pricing')
 
-REEL='<div><div class="reel"><video controls muted playsinline preload="none" poster="assets/showreel-poster-2.jpg" src="assets/showreel-2.mp4" aria-label="Founder’s product design showreel"></video></div><p class="small" style="margin-top:10px">Founder’s product design showreel, 56 sec, silent.</p></div>'
+REEL='<div><div class="wide"><div class="reel"><video controls muted playsinline preload="none" poster="assets/showreel-poster-2.jpg" src="assets/showreel-2.mp4" aria-label="Founder’s product design showreel"></video></div><p class="small" style="margin-top:10px">Founder’s product design showreel, 56 sec, silent.</p></div><div class="phone"><div class="reel"><video controls muted playsinline preload="none" poster="assets/showreel-m1-poster.jpg" src="assets/showreel-m1.mp4" aria-label="Platform concept preview"></video></div><p class="small" style="margin-top:10px">Platform concept preview.</p></div></div>'
 def founder(b): return sec(f'<div class="founder">{REEL}<div><h2>Expertise meets execution.</h2><p>Harashyn &amp; Partners brings together product strategy, design and technology to help businesses navigate complexity and build with purpose.</p><p>Founded by Sergio Harashyn, a product designer with 15+ years of experience across digital products and enterprise systems.</p>{b}</div></div>','alt','company')
 
 def audit():
@@ -96,6 +96,8 @@ def typeset(h):
     h=re.sub(r'<(h[1-4])([^>]*)>(.*?)</\1>',head,h,flags=re.S)
     def pair(m):return m[0] if len(m[1])+len(m[2])>24 else f'{m[1]}\u00a0{m[2]}{m[3]}'
     return re.sub(r'([^\s<>"=]+) ([^\s<>"=]+)((?:</(?:a|b|span)>)*</(?:p|h[34]|figcaption|li|dd|blockquote)>)',pair,h)
+# version tag on css/js links, so a phone never shows new pages with an old cached style file
+VER=hashlib.md5(b''.join((SRC/f).read_bytes() for f in ['system.css','site.css','site.js'])).hexdigest()[:8]
 def page(f,title,desc,body,active=''):
     nav=''.join(f'<a href="{u}"{" aria-current=page" if u==(active or f) else ""}>{t}</a>' for t,u in NAV)
     fold=lambda g,l,o='':f'<details{o}><summary>{g}</summary><div>'+''.join(f'<a href="{u}"'+(' target="_blank" rel="noopener"' if u.startswith('http') else '')+f'>{t}</a>' for t,u in l)+'</div></details>'
@@ -103,18 +105,18 @@ def page(f,title,desc,body,active=''):
     menu=''.join(fold(g,l) for g,l in MENU)
     last=body.rfind('<section id="contact">');main,close=(body[:last],body[last:]) if last>0 else (body,'')
     b=f'''<a class="btn dark skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap"><a class="name logo" href="index.html" aria-label="Harashyn &amp; Partners, home">{LOGO}<span>Harashyn<small>&amp; Partners</small></span></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pills" id="nav" aria-label="Main"><div class="flat">{nav}</div><div class="fold">{menu}</div><a class="cta" href="contact.html">Book a consultation</a></nav></div></header>
+<header class="bar"><div class="wrap"><a class="name logo" href="index.html" aria-label="Harashyn &amp; Partners, home">{LOGO}<span>Harashyn<small>&amp; Partners</small></span></a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pills" id="nav" aria-label="Main"><div class="flat">{nav}</div><div class="fold">{menu}</div><a class="cta wide-nav" href="contact.html">Book a consultation</a><a class="cta fold-nav" href="{CAL}" target="_blank" rel="noopener">Book a call</a></nav></div></header>
 <main id="main"{' class="case"' if f.startswith('case-') else ''}>{main}</main>
 {close}
 <footer class="foot"{'' if close else ' style="padding-top:56px"'}><div class="wrap"><nav class="fg" aria-label="Footer">{groups}</nav><div class="miss"><div><h3>Our mission</h3><p>Help companies build intelligent products, bring people and AI together, and create meaningful business outcomes through responsible technology.</p></div><div><h3>Let’s work together</h3><a href="partnership-audit.html">Explore partnership opportunities</a><a href="contact.html">Start a conversation</a></div></div><div class="end"><a class="logo" href="index.html" aria-label="Harashyn &amp; Partners, home">{LOGO}</a><span class="small">© 2027 Globalsoftinvest Inc.</span></div></div></footer>
-<script src="site.js"></script></body></html>'''
+<script src="site.js?v={VER}"></script></body></html>'''
     b=typeset(b)
     used=set(re.findall(r'#i-([\w-]+)"',b))|({'play','pause'} if 'class="stage"' in b else set())
     sy=''.join(f'<symbol id="i-{n}"{ICONS[n]}</symbol>' for n in sorted(used))
     PAGES[f]=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}">
 <link rel="canonical" href="https://harashyn.com/{'' if f=='index.html' else f}"><meta property="og:type" content="website"><meta property="og:url" content="https://harashyn.com/{'' if f=='index.html' else f}"><meta property="og:image" content="https://harashyn.com/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="system.css"><link rel="stylesheet" href="site.css"></head><body id="top">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="system.css?v={VER}"><link rel="stylesheet" href="site.css?v={VER}"></head><body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{sy}</svg>
 {b}'''
 T=lambda s:f'{s} | Harashyn &amp; Partners'
@@ -122,7 +124,7 @@ T=lambda s:f'{s} | Harashyn &amp; Partners'
 # Home
 node=lambda i,a,b:f'<li>{ic(i)}<b>{a}</b><span>{b}</span></li>'
 stage=f'''<div class="stage" role="img" aria-label="Platform concept: a trigger, an AI agent, a human review and an action connected in one workflow; then AI Partner, Product Design and Automation in one platform"><div class="scene on"><h2>Connect your business.</h2><p>People, tools and AI agents in one workflow.</p><ol class="nodes">{node('file-text','Trigger','Customer request')}{node('bot','AI Agent','Research and qualify')}{node('user-round-check','Human review','Approve next step')}{node('calendar-check','Action','Prepare meeting')}</ol></div><div class="scene"><h2>One connected platform.</h2><p>Three ways in, one place to run them.</p><ul class="nodes three">{node('sparkles','AI Partner','Operate smarter')}{node('pen-tool','Product Design','Build new products')}{node('workflow','Automation','Scale workflows')}</ul></div></div><div class="cap small"><p>Platform concept preview. Human approval stays in control.</p><button class="sq" id="play"></button></div>'''
-home=f'''<section id="hero"><div class="wrap"><div class="say"><h1 class="keep">Build intelligent businesses.</h1><br class="mb"> <p>H&amp;P designs and deploys AI-powered products, intelligent agents, and automated workflows that help businesses grow, operate smarter, and scale faster.</p></div><div class="under"><p><b class="nw">AI, product and automation</b><br><span class="small">Founded by Sergio Harashyn</span></p>{row(btn('Book a call',CAL,'dark'),btn('Find partnership opportunities','partnership-audit.html'))}</div>{stage}</div></section>
+home=f'''<section id="hero"><div class="wrap"><div class="say"><h1 class="keep">Build intelligent businesses.</h1><br class="mb"> <p>H&amp;P designs and deploys <span class="nwm">AI-powered</span> products, intelligent agents, and automated workflows that help businesses grow, operate smarter, and scale faster.</p></div><div class="under"><p><b class="nw">AI,\u00a0product\u00a0and\u00a0automation</b><br><span class="small">Founded by Sergio Harashyn</span></p>{row(btn('Book a call',CAL,'dark'),btn('Find partnership opportunities','partnership-audit.html'))}</div>{stage}</div></section>
 <section id="brands"><div class="wrap"><h3>Selected clients</h3><p class="small">Selected experience from the founder’s portfolio.</p><ul class="logos">{''.join(f'<li role="img" aria-label="{n}" style="--x:{i%3*50}%;--y:{i//3*50}%"></li>' for i,n in enumerate(['Cartier','Google','Renault Group','Zumasys','Dacia','Blue Trail Software','Abbott','Richemont','SalesX']))}</ul></div></section>'''
 home+=sec(hl('One AI Platform for your Business','We turn complex business challenges into competitive advantages through strategy, design, artificial intelligence, and technology.')+'<div class="promos">'+promo('partner','AI Partner','Connect the tools your business needs and automate workflows across your operations.','Explore Opportunities','ai-partner.html','Command center for a client project: a request to the AI agents and two tasks that wait for a decision. Sample data.')+promo('product','Build Your Product','Turn your idea into a market-ready digital product. From strategy and design to development and launch.','Build Your Product','product-design.html','Project workspace: open tasks, booked hours and a timeline of client projects. Sample data.')+'</div>','alt','opportunity')
 home+=factory()+capabilities(True)+solutions(True)+work(more=True).replace('<section id="work"','<section style="padding-top:0" id="work"')+process(APPROACH)+pricing(True)+founder(btn('About us','company.html'))+recs().replace('<section','<section style="padding-top:clamp(56px,7vw,96px)"')
@@ -224,6 +226,6 @@ ids={f:set(re.findall(r'\bid="([^"]+)"',h)) for f,h in PAGES.items()};bad=0
 for f,h in PAGES.items():
     for u in re.findall(r'(?:href|src)="([^"]+)"',h):
         if u.startswith(('http','mailto')) or u.startswith('#i-'):continue
-        p,_,a=u.partition('#');p=p or f
+        p,_,a=u.partition('#');p=p.split('?')[0] or f
         if not (OUT/p).exists() or (a and p in ids and a not in ids[p] and p!='contact.html'):print('broken',f,u);bad+=1
 print(len(PAGES),'pages,',bad,'broken links')

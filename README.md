@@ -3,3 +3,12 @@
 - `docs/` is the ready static site for harashyn.com, served by GitHub Pages.
 - `src/content.py` holds the texts, `src/build.py` the page templates, `src/system.css` the design system.
 - Rebuild after an edit: `python3 src/build.py`. No dependencies.
+
+## Typing rules
+
+`typeset()` in `src/build.py` applies these to every page:
+
+- A heading with one sentence has no full stop. A heading with two sentences keeps them.
+- Captions and text never leave a single word on the last line: at least two words wrap together.
+
+Every primary button (`btn(..., 'dark')`) is yellow, `--cta` in `src/site.css`.

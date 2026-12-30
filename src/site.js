@@ -6,7 +6,7 @@ const MAIL='sergio@harashyn.com';
 
 /* mobile menu, footer groups */
 const nav=o=>{$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o);$('#menu').textContent=o?'Close':'Menu'};
-$('#menu').onclick=()=>nav(!$('#nav').classList.contains('open'));$('#nav').onclick=()=>nav(false);
+$('#menu').onclick=()=>nav(!$('#nav').classList.contains('open'));$('#nav').onclick=e=>{if(e.target.closest('a'))nav(false)};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#nav').classList.contains('open')){nav(false);$('#menu').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.bar'))nav(false)});
 const small=matchMedia('(max-width:900px)'),fold=()=>$$('.fg details').forEach(d=>d.open=!small.matches);fold();small.addEventListener('change',fold);

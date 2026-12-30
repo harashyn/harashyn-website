@@ -30,7 +30,7 @@ def workspace(kind):
     return f'''<div><div class="ws" role="img" aria-label="Concept of the H&amp;P workspace, {'Vaults' if v else 'AI Agents'} screen, with sample data"><div><aside><b>{LOGO}H&amp;P</b>{''.join(f'<span{" class=on" if n==("Vaults" if v else "Agents") else ""}>{ic(i)}{n}</span>' for n,i in side)}</aside><main><h4>{s['t']}</h4><p>{s['p']}</p><dl>{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in s['stats'])}</dl><ul>{''.join(f'<li>{ic(i)}<b>{a}</b><span>{b}</span></li>' for a,b,i in s['items'])}</ul></main></div></div><p class="small" style="margin-top:10px">Illustrative UI, sample data.</p></div>'''.replace('<main>','<div class="m">').replace('</main>','</div>')
 
 def promo(k,t,p,b,u,alt):
-    return f'<article class="promo {k}"><div class="copy"><h3>{t}</h3><p>{p}</p>{btn(b,u,"dark")}</div><picture><source media="(min-width:1001px)" srcset="assets/{k}-wide2.webp" width="1840" height="897"><img src="assets/{k}-ui.webp" width="1205" height="939" alt="{alt}" loading="lazy"></picture></article>'
+    return f'<article class="promo {k}"><div class="copy"><h3>{t}</h3><p>{p}</p>{btn(b,u,"dark")}</div><picture><source media="(min-width:1001px)" srcset="assets/{k}-wide3.webp" width="1840" height="897"><img src="assets/{k}-ui2.webp" width="1205" height="1057" alt="{alt}" loading="lazy"></picture></article>'
 
 def capvis(k):
     c=lambda i,t,s='',x='':f'<div class="c {x}">{ic(i) if i else ""}<div><b>{t}</b>{f"<span>{s}</span>" if s else ""}</div></div>'.replace(' "','"')

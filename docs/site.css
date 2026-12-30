@@ -117,10 +117,10 @@ h3{text-wrap:balance}
 .btn.dark,#contact .btn.dark,.dk .btn.lt{background:var(--cta);border-color:var(--cta);color:#000}.btn.dark:hover,#contact .btn.dark:hover,.dk .btn.lt:hover{background:var(--cta2);border-color:var(--cta2);color:#000}
 
 /* offer cards on the home page */
-.promos{display:grid;gap:20px}.promo{container-type:inline-size;position:relative;overflow:hidden;border-radius:16px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);background:#2e3557 url(assets/partner-bg.webp) center/cover}.promo.product{background:#42294f url(assets/product-bg.webp) center/cover}
+.promos{display:grid;gap:20px}.promo{container-type:inline-size;position:relative;overflow:hidden;border-radius:16px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);background:#2e3557 url(assets/partner-bg2.webp) 50% 25%/cover}.promo.product{background:#42294f url(assets/product-bg2.webp) 50% 25%/cover}
 .promo .copy{padding:clamp(28px,3.4vw,56px);align-self:center}.promo h3{font:700 clamp(30px,3.1vw,46px)/1.08 var(--sans);letter-spacing:-.03em}.promo p{margin:18px 0 28px;font-size:clamp(17px,1.45vw,21px);line-height:1.42;text-wrap:pretty}
 .promo picture{display:block;padding-top:clamp(28px,3.4vw,56px)}.promo img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:16px 0 0 0}
-@media(max-width:1000px){.promo{grid-template-columns:minmax(0,1fr)}.promo .copy{padding:36px 28px 32px}.promo picture{padding:0 0 0 3.4%}.promo img{height:auto;border-radius:2.7cqi 0 0 0}}
+@media(max-width:1000px){.promo{grid-template-columns:minmax(0,1fr)}.promo,.promo.product{background-position:50% 0}.promo .copy{padding:40px 28px min(9cqi,40px)}.promo picture{padding:0 0 0 3.4%}.promo img{height:auto;border-radius:0}}
 
 /* captions and text: no single word on the last line (build.py also ties the last two words) */
 p,li,figcaption,dd,blockquote{text-wrap:pretty}

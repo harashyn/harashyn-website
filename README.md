@@ -13,9 +13,16 @@
 
 Every primary button (`btn(..., 'dark')`) is yellow, `--cta` in `src/site.css`.
 
-## Google Analytics
+## Cookie consent and analytics
 
-`GA_ID` in `src/build.py` puts Google Analytics on every page and switches the Privacy Policy and Cookie Notice to the matching text. Visitors in Europe (by time zone) are asked first; everyone can turn it off in the Cookie Notice. Only harashyn.com is counted, not local copies.
+`src/consent/` holds the banner: `vendor.js` and `vendor.css` are vanilla-cookieconsent 3.3.1 (MIT) as published, `consent.js` is our setup, `consent.css` our tokens. The build joins them into `docs/consent.js` and `docs/consent.css`.
+
+- Categories: essential, analytics (Google Analytics, PostHog), marketing and functional (no services today). Everything optional is off until the visitor allows it, everywhere in the world.
+- The choice is kept in localStorage `hp_consent` for 182 days. Raise `REVISION` in `consent.js` when a category, service or purpose changes: visitors are asked again.
+- Global Privacy Control counts as a refusal: no banner, everything optional off, unless the visitor turns a category on.
+- Google Consent Mode v2 signals start as denied and follow the choice. Google and PostHog scripts are requested only after consent, and only on harashyn.com.
+- Keys: `GA_ID`, `PH_KEY`, `SENTRY_DSN` in `src/build.py`. The Legal texts follow them.
+- Texts are in English and Russian, by the browser's language. Dark colours apply when the page sets `data-theme="dark"`.
 
 ## SEO
 

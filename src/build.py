@@ -120,7 +120,7 @@ def page(f,title,desc,body,active=''):
     PAGES[f]=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{desc}">
 <link rel="canonical" href="https://harashyn.com/{'' if f=='index.html' else f}"><meta property="og:type" content="website"><meta property="og:url" content="https://harashyn.com/{'' if f=='index.html' else f}"><meta property="og:image" content="https://harashyn.com/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="system.css?v={VER}"><link rel="stylesheet" href="site.css?v={VER}"></head><body id="top"{GA_ATTR}>
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-96.png?v=2" type="image/png" sizes="96x96"><link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="system.css?v={VER}"><link rel="stylesheet" href="site.css?v={VER}"></head><body id="top"{GA_ATTR}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{sy}</svg>
 {b}'''
 T=lambda s:f'{s} | Harashyn &amp; Partners'
@@ -223,6 +223,8 @@ page('sitemap.html',T('Site map'),'All pages of the website.',b)
 
 for f,h in PAGES.items():(OUT/f).write_text(h)
 for f in ['system.css','site.css','site.js']:(OUT/f).write_text((SRC/f).read_text())
+for f in (SRC/'icons').iterdir():(OUT/f.name).write_bytes(f.read_bytes())
+(OUT/'site.webmanifest').write_text(json.dumps({'name':'Harashyn & Partners','short_name':'Harashyn','start_url':'/','display':'browser','background_color':'#faf9f5','theme_color':'#faf9f5','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in (192,512)]}))
 (OUT/'CNAME').write_text('harashyn.com\n');(OUT/'.nojekyll').write_text('')
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://harashyn.com/{"" if f=="index.html" else f}</loc></url>' for f in PAGES)+'</urlset>')
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://harashyn.com/sitemap.xml\n')

@@ -1,0 +1,38 @@
+/* The link page /connect. Sizes follow the 1476 x 464 cards of the design; on a phone the text stops shrinking at a readable size */
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#252523;font:400 16px/1.4 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:auto;padding:20px 20px 40px;overflow:clip}
+a{color:inherit;text-decoration:none}a:focus-visible,.rail:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+ul{list-style:none;margin:0;padding:0}
+.logo{display:inline-block;margin-left:-4px}.logo svg{display:block;width:50px;height:50px}
+header{margin:32px 0 30px}header p{margin:0;font-weight:600;font-size:13px;text-transform:uppercase;color:#50504d}
+h1{margin:4px 0 12px;font-size:clamp(22px,6vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:700}header .lead{font-weight:400;font-size:clamp(14px,3.6vw,18px);text-transform:none;color:#252523;text-wrap:pretty}
+h2{margin:0 0 16px;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+section{margin-top:40px}
+.stack{display:grid;gap:8px}
+.card{container-type:inline-size;position:relative;display:block;overflow:hidden;border-radius:clamp(16px,4vw,26px);color:#fff;background:#0a0a0d;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.card:active{transform:scale(.985)}
+.copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:31.45cqw;padding:max(14px,4.4cqw) 4.4cqw}
+.copy b{font:600 max(16px,3.9cqw)/1.2 Figtree,sans-serif;letter-spacing:-.02em}
+.copy span{font-size:max(12px,3.05cqw);line-height:1.25;margin-top:max(3px,.8cqw)}
+em{font:600 max(12.5px,2.9cqw)/1 Figtree,sans-serif;letter-spacing:-.005em;border-radius:99px;white-space:nowrap}
+.copy em{margin-top:auto;background:#ffd645;color:#111;padding:max(8px,1.700cqw) max(14px,3.7cqw)}
+.copy span+em{translate:0 0}.stack .copy>span{margin-bottom:max(8px,1.500cqw)}
+.plain{background:#e8e6db;color:#0b0b0d}.plain .copy{padding-bottom:max(56px,13cqw)}
+.plain>em{position:absolute;right:4.600cqw;bottom:4.600cqw;background:#07060f;color:#fff;font-size:max(14px,3.700cqw);padding:max(11px,2.300cqw) max(20px,5.400cqw)}
+.stack .plain{margin-top:8px}section>.plain{margin-top:18px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail li{flex:0 0 100%;scroll-snap-align:start}
+/* the picture keeps its proportions here: the result badge sits on its drawn place */
+.case .copy{height:31.45cqw;padding-top:3.600cqw}.case>em{position:absolute;left:3.400cqw;bottom:max(9px,3.800cqw);background:#fff;color:#111;font-size:max(12px,2.900cqw);padding:max(6px,2.050cqw) max(12px,2.700cqw);min-width:25cqw;text-align:center}
+.case .copy b,.case .copy span{text-shadow:0 0 12px #0006}
+.cartier .copy b{position:absolute;opacity:0}.cartier .copy span{margin-top:7.200cqw}
+.follow{text-align:center;margin-top:48px}.follow ul{display:flex;justify-content:center;gap:clamp(8px,2.600vw,16px)}
+.follow a{display:grid;place-items:center;width:clamp(44px,11.500vw,54px);aspect-ratio:1;border-radius:50%;background:#000;color:#fff}.follow svg{width:56%}
+footer{display:flex;justify-content:center;gap:24px;margin-top:44px;font-size:13px;color:#5d5d58}footer a{padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}.follow a:hover{background:#333}.rail{padding-block:3px;margin-block:-3px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:active{transform:none}}
+@media(min-width:700px){main{padding-top:40px}}

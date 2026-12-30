@@ -24,6 +24,13 @@ Every primary button (`btn(..., 'dark')`) is yellow, `--cta` in `src/site.css`.
 - Keys: `GA_ID`, `PH_KEY`, `SENTRY_DSN` in `src/build.py`. The Legal texts follow them.
 - Texts are in English and Russian, by the browser's language. Dark colours apply when the page sets `data-theme="dark"`.
 
+## Link page /connect
+
+`src/connect.py` holds the links and texts of harashyn.com/connect, `src/connect.css` and `src/connect.js` its styles and click counting.
+
+- Each link has an id. After consent, a click sends `connect_<id>` to Google Analytics and `connect_click` with `link` to PostHog.
+- Put a source in the address on every profile, for example `harashyn.com/connect?utm_source=instagram&utm_medium=social`.
+
 ## SEO
 
 `src/seo.py` holds the search title and description of every page. Titles are up to 60 characters and carry the company name only on the home page; descriptions are 110 to 160 characters and unique. The build prints a warning when a rule is broken. It also writes the structured data, image sizes, `sitemap.xml` with the date of each page's last change, and `404.html`.

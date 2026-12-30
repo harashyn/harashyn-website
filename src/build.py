@@ -3,6 +3,7 @@ import datetime,hashlib,json,re,html,pathlib
 from content import *
 from seo import SEO
 import cms
+from connect import connect
 QUOTES=cms.apply(CASES,QUOTES,SEO,fig)
 MENU=[(g,[(next((c['n'] for c in CASES if c['u']==u),t),u) for t,u in l]) for g,l in MENU]
 SRC=pathlib.Path(__file__).parent;OUT=SRC.parent/'docs';ICONS=json.loads((SRC/'icons.json').read_text());LOGO=(SRC/'logo.svg').read_text()
@@ -101,7 +102,7 @@ def typeset(h):
     def pair(m):return m[0] if len(m[1])+len(m[2])>24 else f'{m[1]}\u00a0{m[2]}{m[3]}'
     return re.sub(r'([^\s<>"=]+) ([^\s<>"=]+)((?:</(?:a|b|span)>)*</(?:p|h[34]|figcaption|li|dd|blockquote)>)',pair,h)
 # version tag on css/js links, so a phone never shows new pages with an old cached style file
-VER=hashlib.md5(b''.join((SRC/f).read_bytes() for f in ['system.css','site.css','site.js','consent/vendor.js','consent/consent.js','consent/vendor.css','consent/consent.css'])).hexdigest()[:8]
+VER=hashlib.md5(b''.join((SRC/f).read_bytes() for f in ['system.css','site.css','site.js','connect.css','connect.js','consent/vendor.js','consent/consent.js','consent/vendor.css','consent/consent.css'])).hexdigest()[:8]
 SITE='https://harashyn.com/'
 ORG={'@type':'Organization','@id':SITE+'#organization','name':'Harashyn & Partners','alternateName':'H&P','legalName':'Globalsoftinvest Inc.','url':SITE,'logo':SITE+'icon-512.png','email':'sergio@harashyn.com','description':SEO['index.html'][1],'founder':{'@id':SITE+'#founder'},'sameAs':['https://www.linkedin.com/in/harashyn','https://www.instagram.com/sergio.harashyn/']}
 FOUNDER={'@type':'Person','@id':SITE+'#founder','name':'Sergio Harashyn','jobTitle':'Product Designer, Founder','image':SITE+'assets/sergio-harashyn.webp','url':FOLIO,'sameAs':['https://www.linkedin.com/in/harashyn']}
@@ -239,6 +240,9 @@ page('sitemap.html',b)
 # Page not found
 page('404.html',hero([],'This page does not exist','It may have moved. Start again from the home page or tell us what you were looking for.',[btn('Go to the home page','index.html','dark'),btn('Explore services','opportunity.html'),btn('Contact us','contact.html')]).replace('</a></nav>','</a></nav>',1))
 
+# Link page for social profiles: harashyn.com/connect
+PAGES['connect.html']=connect(*SEO['connect.html'],LOGO,GA_ATTR,VER,SITE)
+
 def size(p):
     b=p.read_bytes();k=b[12:16]
     if k==b'VP8X':return 1+int.from_bytes(b[24:27],'little'),1+int.from_bytes(b[27:30],'little')
@@ -250,14 +254,14 @@ def sized(m):
 PAGES={f:re.sub(r'<img [^>]*?src="(assets/[^"]+\.webp)"[^>]*>',sized,h) for f,h in PAGES.items()}
 # date of the last real change of each page, for the sitemap
 bare=lambda h:re.sub(r'\?v=\w+','',h);old=dict(re.findall(r'<loc>'+SITE+r'([^<]*)</loc><lastmod>([^<]*)',(OUT/'sitemap.xml').read_text()));today=datetime.date.today().isoformat()
-MOD={f:old.get('' if f=='index.html' else f,today) if (OUT/f).exists() and bare((OUT/f).read_text())==bare(h) else today for f,h in PAGES.items()}
+MOD={f:old.get({'index.html':'','connect.html':'connect'}.get(f,f),today) if (OUT/f).exists() and bare((OUT/f).read_text())==bare(h) else today for f,h in PAGES.items()}
 for f,h in PAGES.items():(OUT/f).write_text(h)
 for f in ['consent.js','consent.css']:(OUT/f).write_text((SRC/'consent'/f.replace('consent','vendor')).read_text().rstrip()+'\n'+(SRC/'consent'/f).read_text())
-for f in ['system.css','site.css','site.js']:(OUT/f).write_text((SRC/f).read_text())
+for f in ['system.css','site.css','site.js','connect.css','connect.js']:(OUT/f).write_text((SRC/f).read_text())
 for f in (SRC/'icons').iterdir():(OUT/f.name).write_bytes(f.read_bytes())
 (OUT/'site.webmanifest').write_text(json.dumps({'name':'Harashyn & Partners','short_name':'Harashyn','start_url':'/','display':'browser','background_color':'#faf9f5','theme_color':'#faf9f5','icons':[{'src':f'icon-{n}.png','sizes':f'{n}x{n}','type':'image/png'} for n in (192,512)]}))
 (OUT/'CNAME').write_text('harashyn.com\n');(OUT/'.nojekyll').write_text('')
-(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://harashyn.com/{"" if f=="index.html" else f}</loc><lastmod>{MOD[f]}</lastmod></url>' for f in PAGES if f!='404.html')+'</urlset>')
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://harashyn.com/{"" if f=="index.html" else "connect" if f=="connect.html" else f}</loc><lastmod>{MOD[f]}</lastmod></url>' for f in PAGES if f!='404.html')+'</urlset>')
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://harashyn.com/sitemap.xml\n')
 ids={f:set(re.findall(r'\bid="([^"]+)"',h)) for f,h in PAGES.items()};bad=0
 for f,h in PAGES.items():

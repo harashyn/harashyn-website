@@ -85,25 +85,39 @@ if($('#lead')){const l=$('#lead'),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,
     finally{send.disabled=false;status.textContent=''}};
   $('#lead-copy').onclick=()=>copy($('#lead-text').value,$('#lead-note'));$('#lead-edit').onclick=()=>{$('#lead-done').hidden=true;l.parentElement.hidden=false;l.elements.name.focus()}}
 
-/* Google Analytics: visitors in Europe are asked first, others can turn it off on the Legal page; only the live domain is counted */
-const GA=document.body.dataset.ga;
-if(GA){
+/* Google Analytics and PostHog: visitors in Europe are asked first, others can turn it off on the Legal page; only the live domain is counted */
+const {ga:GA,ph:PH,phHost}=document.body.dataset;
+if(GA||PH){
   const KEY='hp-analytics',gpc=navigator.globalPrivacyControl,store={get(){try{return localStorage.getItem(KEY)}catch{return null}},set(v){try{localStorage.setItem(KEY,v)}catch{}}};
   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'',ask=!zone||/^(Europe\/|Arctic\/|UTC|Etc\/|GMT|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|Indian\/(Reunion|Mayotte)|America\/(Cayenne|Guadeloupe|Martinique))/.test(zone);
   const live=/(^|\.)harashyn\.com$/.test(location.hostname);let on=false;
-  const start=()=>{window['ga-disable-'+GA]=false;if(on||!live)return;on=true;
+  const add=(src,done)=>{const t=document.createElement('script');t.async=true;t.src=src;if(done)t.onload=done;document.head.append(t)};
+  const posthogOn=()=>add(`https://${phHost}-assets.i.posthog.com/static/array.js`,()=>posthog.init(PH,{api_host:`https://${phHost}.i.posthog.com`,defaults:'2026-08-30',person_profiles:'identified_only',disable_session_recording:true,disable_surveys:true,capture_exceptions:false,autocapture:{dom_event_allowlist:['click'],element_allowlist:['a','button']},loaded:p=>{if(!allowed())p.opt_out_capturing();else if(p.has_opted_out_capturing())p.opt_in_capturing()}}));
+  const start=()=>{window['ga-disable-'+GA]=false;if(window.posthog&&posthog.has_opted_out_capturing&&posthog.has_opted_out_capturing())posthog.opt_in_capturing();if(on||!live)return;on=true;
+    if(PH)posthogOn();if(!GA)return;
     window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
     gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
     gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false});
-    const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(t)};
-  const stop=()=>{window['ga-disable-'+GA]=true;document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^_ga(_|$)/.test(n)).forEach(n=>['','; domain=.harashyn.com'].forEach(d=>document.cookie=n+'=; path=/; max-age=0'+d))};
+    add('https://www.googletagmanager.com/gtag/js?id='+GA)};
+  const stop=()=>{window['ga-disable-'+GA]=true;if(window.posthog&&posthog.opt_out_capturing)posthog.opt_out_capturing();try{Object.keys(localStorage).filter(k=>k.startsWith('ph_')).forEach(k=>localStorage.removeItem(k))}catch{}document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^(_ga(_|$)|ph_)/.test(n)).forEach(n=>['','; domain=.harashyn.com'].forEach(d=>document.cookie=n+'=; path=/; max-age=0'+d))};
   const allowed=()=>{const c=store.get();return c?c=='yes':!ask&&!gpc};
   const note=()=>{const n=$('#ga-note');if(n)n.textContent=allowed()?'Analytics is on in this browser.':'Analytics is off in this browser.'};
   const choose=v=>{store.set(v);v=='yes'?start():stop();const b=$('.ask-ga');if(b)b.remove();note()};
   $$('[data-ga-set]').forEach(b=>b.onclick=()=>choose(b.dataset.gaSet));note();
   if(allowed())start();
   else if(!store.get()&&!gpc){
-    document.body.insertAdjacentHTML('beforeend','<section class="ask-ga" aria-label="Analytics cookies"><p>May we use Google Analytics cookies to see how this website is used? <a href="legal.html#cookies">Cookie Notice</a></p><div><button class="btn" data-v="yes">Allow</button><button class="btn" data-v="no">Decline</button></div></section>');
+    document.body.insertAdjacentHTML('beforeend','<section class="ask-ga" aria-label="Analytics cookies"><p>May we use analytics cookies to see how this website is used? <a href="legal.html#cookies">Cookie Notice</a></p><div><button class="btn" data-v="yes">Allow</button><button class="btn" data-v="no">Decline</button></div></section>');
     $$('.ask-ga button').forEach(b=>b.onclick=()=>choose(b.dataset.v))}
+}
+
+/* Sentry: nothing is loaded or sent until an error happens in our own scripts; then the library is fetched and reports it */
+const DSN=document.body.dataset.sentry;
+if(DSN&&/(^|\.)harashyn\.com$/.test(location.hostname)){
+  let lib,n=0;const ours=s=>String(s||'').includes(location.origin);
+  const load=()=>lib=lib||new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://browser.sentry-cdn.com/11.30.0/bundle.min.js';t.integrity='sha384-ROyaPPtQdDprb0gT8ICw+C29QE0AlkGQsI23WU9s1DP7hTusWkOJjpF07+r+uR59';t.crossOrigin='anonymous';t.onerror=no;
+    t.onload=()=>{Sentry.init({dsn:DSN,defaultIntegrations:false,integrations:[Sentry.linkedErrorsIntegration(),Sentry.dedupeIntegration()],dataCollection:{userInfo:false,cookies:false,httpHeaders:false,httpBodies:[],urlQueryParams:false},beforeSend(e){e.request={url:location.origin+location.pathname};e.tags={...e.tags,browser_agent:navigator.userAgent.slice(0,190)};return e}});ok()};document.head.append(t)});
+  const report=e=>{if(!e||n++>=5)return;load().then(()=>Sentry.captureException(e)).catch(()=>{})};
+  addEventListener('error',e=>{if(e.error&&(ours(e.filename)||ours(e.error.stack)))report(e.error)});
+  addEventListener('unhandledrejection',e=>{if(e.reason instanceof Error&&ours(e.reason.stack))report(e.reason)});
 }
 }

@@ -71,3 +71,23 @@ def LEGAL_GA(i,x):
         r('<p>This website sets no advertising or analytics cookies and does not track you across other websites.</p>','<p>This website uses Google Analytics to count visits and see which pages are useful. It sets the cookies <b>_ga</b> and <b>_ga_</b> followed by an ID, which tell one browser from another and last up to two years. We set no advertising cookies.</p><p>If you visit from Europe, these cookies are set only after you allow them. Elsewhere they are on until you turn them off. We also keep them off when your browser sends a Global Privacy Control signal, unless you allow them here.</p><div class="row" id="ga-choice"><button class="btn" data-ga-set="yes">Allow analytics</button><button class="btn" data-ga-set="no">Turn off analytics</button></div><p class="small" id="ga-note" role="status"></p><p>Your choice is saved in this browser.</p>')
         r(' If we add analytics or advertising tools, we will',' If we add advertising tools, we will')
     return x
+
+def LEGAL_TOOLS(i,x,posthog,sentry):
+    """The privacy and cookie texts once PostHog (its region) or Sentry is on. Runs after LEGAL_GA."""
+    def r(a,b):
+        nonlocal x
+        assert x.count(a)==1,a
+        x=x.replace(a,b)
+    place={'us':'the United States','eu':'the European Union'}
+    if i=='privacy':
+        if posthog:
+            r('We use Google Analytics to see how the website is used: pages viewed, clicks,','We use Google Analytics and PostHog to see how the website is used: pages viewed, clicks,')
+            r('We do not send Google your name, email or anything you type into our forms.','We do not send them your name, email or anything you type into our forms, and we do not record your screen.')
+            r('<li><b>GitHub Pages</b>',f'<li><b>PostHog</b> provides website statistics and stores them in {place[posthog]}. <a href="https://posthog.com/privacy">PostHog privacy policy</a>.</li><li><b>GitHub Pages</b>')
+            r('You can turn it off at any time in the','You can turn both statistics services off at any time in the')
+        if sentry:
+            r('<p>Please do not send passwords','<p><b>Error reports.</b> If a part of the website breaks, your browser sends a technical report to Sentry: the error, the page address and the browser type. It sets no cookies and contains nothing you typed. Sentry receives your IP address with the request, and we do not ask it to add the address to the report.</p><p>Please do not send passwords')
+            r('<li><b>GitHub Pages</b>','<li><b>Sentry</b> receives error reports. <a href="https://sentry.io/privacy/">Sentry privacy policy</a>.</li><li><b>GitHub Pages</b>')
+    if i=='cookies' and posthog:
+        r('This website uses Google Analytics to count visits and see which pages are useful. It sets the cookies <b>_ga</b> and <b>_ga_</b> followed by an ID, which tell one browser from another and last up to two years.','This website uses Google Analytics and PostHog to count visits and see which pages are useful. Google Analytics sets the cookies <b>_ga</b> and <b>_ga_</b> followed by an ID, which last up to two years. PostHog sets a cookie and a browser storage entry that start with <b>ph_</b>, and the cookie lasts up to one year. They tell one browser from another.')
+    return x
